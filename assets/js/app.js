@@ -144,65 +144,52 @@
     h.innerHTML = words.map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
   });
 
-  // ---------- Auto-scrolling product rows (pause on touch/hover) ----------
-  // One shared animation loop; only rows on screen move; no layout reads per frame.
-  const rails = [];
-  let loopOn = false, lastT = 0;
-  const loop = t => {
-    const dt = Math.min(50, t - (lastT || t)); lastT = t;
-    let any = false;
-    if (!document.hidden) for (const o of rails) {
-      if (!o.vis) continue; any = true;
-      if (o.over || t < o.paused || o.half <= 0) continue;
-      o.pos += o.dir * dt * o.speed;
-      if (o.pos >= o.half) o.pos -= o.half; else if (o.pos <= 0) o.pos += o.half;
-      const px = Math.round(o.pos);
-      if (px !== o.px) { o.px = px; o.tr.scrollLeft = px; }
-    }
-    if (any) requestAnimationFrame(loop); else { loopOn = false; lastT = 0; }
-  };
-  const kick = () => { if (!loopOn) { loopOn = true; lastT = 0; requestAnimationFrame(loop); } };
+  // ---------- Auto-scrolling product rows ----------
+  // GPU marquee: the cards slide with a CSS transform (no work for the page while it runs).
+  // Pauses on hover/touch and while the row is off screen. Visitors can still swipe the row.
   const railIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
-    const o = e.target._rail; if (!o) return;
-    o.vis = e.isIntersecting && e.target.offsetParent !== null;
-    if (o.vis) { o.setup(); kick(); }
-  }), { rootMargin: '60px 0px' }) : null;
+    const r = e.target; if (!r._rail) return;
+    const on = e.isIntersecting && r.offsetParent !== null;
+    if (on) r._rail.setup();
+    r.classList.toggle('run', on);
+  }), { rootMargin: '80px 0px' }) : null;
+  const rails = [];
   $$('[data-auto]').forEach(r => {
     const tr = $('.rail-in', r); if (!tr) return;
     const kids = Array.from(tr.children);
     if (kids.length < 3) return;
     const L = $('[data-rail-prev]', r), R = $('[data-rail-next]', r);
-    const o = { tr, dir: r.classList.contains('rail-rev') ? -1 : 1, pos: 0, px: -1, half: 0, paused: 0, over: false, vis: false, ready: false,
-      speed: window.innerWidth < 700 ? 0.03 : 0.04 };
-    const hold = ms => { o.paused = performance.now() + ms; };
-    L?.addEventListener('click', () => { hold(2500); tr.scrollBy({ left: -tr.clientWidth * .8, behavior: 'smooth' }); });
-    R?.addEventListener('click', () => { hold(2500); tr.scrollBy({ left: tr.clientWidth * .8, behavior: 'smooth' }); });
+    let t;
+    const hold = ms => { r.classList.add('hold'); clearTimeout(t); t = setTimeout(() => r.classList.toggle('hold', false), ms); };
+    L?.addEventListener('click', () => { hold(4000); tr.scrollBy({ left: -tr.clientWidth * .8, behavior: 'smooth' }); });
+    R?.addEventListener('click', () => { hold(4000); tr.scrollBy({ left: tr.clientWidth * .8, behavior: 'smooth' }); });
     if (RM || !railIO) return;
-    o.measure = () => { o.half = tr.scrollWidth / 2; if (o.dir < 0 && o.pos === 0) o.pos = o.half; };
-    // clone the cards only when the row is first seen (keeps the page light)
+    const o = { ready: false };
+    o.measure = () => {
+      const tk = o.tk; if (!tk) return;
+      const half = tk.scrollWidth / 2;
+      const speed = window.innerWidth < 700 ? 28 : 38; // px per second
+      tk.style.setProperty('--dur', Math.max(20, half / speed).toFixed(1) + 's');
+    };
     o.setup = () => {
       if (o.ready) return; o.ready = true;
-      const frag = document.createDocumentFragment();
-      kids.forEach(k => { const c = k.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('a,button', c).forEach(x => x.tabIndex = -1); $$('img', c).forEach(im => im.loading = 'lazy'); frag.appendChild(c); });
-      tr.appendChild(frag); o.measure();
+      const tk = document.createElement('div'); tk.className = 'rail-track';
+      kids.forEach(k => tk.appendChild(k));
+      kids.forEach(k => { const c = k.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('a,button', c).forEach(x => x.tabIndex = -1); $$('img', c).forEach(im => im.loading = 'lazy'); tk.appendChild(c); });
+      tr.appendChild(tk); o.tk = tk; r.classList.add('marq'); o.measure();
     };
-    // when the visitor swipes/scrolls the row, pick up from where they left it
-    ['pointerdown', 'touchstart', 'wheel'].forEach(ev => tr.addEventListener(ev, () => { hold(3000); o.user = true; }, { passive: true }));
-    tr.addEventListener('scroll', () => { if (o.user || performance.now() < o.paused) { o.pos = tr.scrollLeft; o.px = Math.round(o.pos); } }, { passive: true });
-    tr.addEventListener('touchend', () => { o.user = false; hold(2500); }, { passive: true });
-    tr.addEventListener('pointerup', () => { o.user = false; }, { passive: true });
-    r.addEventListener('mouseenter', () => o.over = true); r.addEventListener('mouseleave', () => { o.over = false; o.user = false; o.pos = tr.scrollLeft; hold(400); });
+    ['pointerdown', 'touchstart', 'wheel'].forEach(ev => tr.addEventListener(ev, () => hold(3500), { passive: true }));
     r._rail = o; rails.push(o); railIO.observe(r);
   });
-  let rsz; window.addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => rails.forEach(o => o.ready && o.measure()), 200); });
-  window.addEventListener('load', () => rails.forEach(o => o.ready && o.measure()));
+  let rsz; window.addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => rails.forEach(o => o.measure()), 200); });
+  window.addEventListener('load', () => rails.forEach(o => o.measure()));
 
   // ---------- Trending tabs ----------
   $$('[data-tab]').forEach(b => b.addEventListener('click', () => {
     const box = b.closest('section');
     $$('[data-tab]', box).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
     $$('.tabp', box).forEach(p => p.classList.toggle('on', p.id === b.dataset.tab));
-    $$('.tabp [data-auto]', box).forEach(r => { const o = r._rail; if (!o) return; o.vis = r.offsetParent !== null; if (o.vis) { o.setup(); o.measure(); kick(); } });
+    $$('.tabp [data-auto]', box).forEach(r => { const o = r._rail; if (!o) return; if (r.offsetParent !== null) { o.setup(); o.measure(); r.classList.add('run'); } else r.classList.toggle('run', false); });
   }));
 
   // ---------- Hero video: sound toggle + play only when visible ----------
