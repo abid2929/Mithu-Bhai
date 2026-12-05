@@ -267,7 +267,8 @@ h2.split .w>span{display:inline-block;transform:translateY(110%);transition:tran
 .tabp.on{display:block;animation:fadeUp .6s var(--ease)}
 
 /* rails (auto scrolling rows) */
-.rail{position:relative;opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rail{position:relative;transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rail:not(.vis){opacity:0;transform:translateY(30px)}
 .rail.vis{opacity:1;transform:none}
 .rail-in{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(220px,19vw,280px);gap:18px;overflow-x:auto;scrollbar-width:none;padding:6px max(28px,calc((100vw - var(--wrap))/2 + 28px)) 22px;-webkit-overflow-scrolling:touch}
 .rail-in::-webkit-scrollbar{display:none}
@@ -570,7 +571,8 @@ h2.split .w>span{display:inline-block;transform:translateY(110%);transition:tran
 
 /* ===== Motion ===== */
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+.js .reveal:not(.vis){opacity:0;transform:translateY(30px)}
+.reveal{transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
 .reveal.vis{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal,.rail{opacity:1;transform:none}h2.split .w>span{transform:none}}
 
@@ -668,3 +670,52 @@ h2.split .w>span{display:inline-block;transform:translateY(110%);transition:tran
 .noanim *,.noanim *::before,.noanim *::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}.noanim .reveal,.noanim .rail{opacity:1!important;transform:none!important}.noanim h2.split .w>span{transform:none!important}
 .sh:not(.sh-c){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px 16px}
 .sh:not(.sh-c) .sh-k{grid-column:1/-1;margin:0}
+
+/* ===== speed (v1.0.3) ===== */
+.mq-t{will-change:transform}
+.rail-in{contain:layout paint;overscroll-behavior-x:contain}
+.pc{contain:layout paint}
+.home-lazy{content-visibility:auto;contain-intrinsic-size:auto 560px}
+@media (max-width:1000px){.hdr{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}.btn-glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(20,18,16,.6)}}
+@media (hover:none){.pc:hover,.cg:hover{transform:none}}
+/* ===== premium look (v1.0.3): clean international product cards ===== */
+.rail-in{padding-left:28px;padding-right:28px;gap:22px}
+.pc{background:transparent;border:0;border-radius:0;overflow:visible}
+.pc:hover{box-shadow:none;transform:none}
+.pc-img{border-radius:16px;background:#efebe6;aspect-ratio:4/4.6}
+.pc-img::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04);pointer-events:none}
+.pc-bdg{top:14px;left:14px}
+.pc-bdg .bd{background:rgba(255,255,255,.92);color:var(--ink);font-weight:600;letter-spacing:.04em;font-size:10.5px;padding:6px 10px}
+.pc-bdg .bd-off{background:var(--ink);color:#fff}
+.pc-wl{top:12px;right:12px;width:34px;height:34px;box-shadow:none;background:rgba(255,255,255,.85)}
+.pc-b{padding:14px 2px 0}
+.pc-cat{font-size:10px;letter-spacing:.18em}
+.pc-n{font-size:15px;font-weight:500;margin:4px 0 8px}
+.pc-f{border-top:0;padding-top:0}
+.pc-p b{font-size:15.5px;font-weight:600}
+.pc-add{width:38px;height:38px;background:transparent;color:var(--ink);border:1px solid #d9d3cb}
+.pc-add:hover{background:var(--ink);color:#fff;transform:scale(1.06)}
+.pc-add.done{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pc-st{display:none}
+.rail-dark .pc{background:transparent}
+.rail-dark .pc-img{background:#24211e}
+.rail-dark .pc-add{background:transparent;color:#f3ece4;border-color:#4a443e}
+.rail-dark .pc-add:hover{background:#f3ece4;color:var(--ink)}
+.rail-dark .pc-n{color:#f3ece4}
+/* category tiles: full photo with label on top */
+.cgs{gap:16px}
+.cg{border:0;background:#1a1816;border-radius:18px}
+.cg-im{aspect-ratio:3/4.2}
+.cg-t{position:absolute;left:0;right:0;bottom:0;padding:60px 56px 18px 18px;background:linear-gradient(180deg,transparent,rgba(10,9,8,.72));color:#fff}
+.cg-t b{font-size:14px;letter-spacing:.12em}
+.cg-t small{color:rgba(255,255,255,.75)}
+.cg-go{right:14px;bottom:18px;background:rgba(255,255,255,.92);color:var(--ink)}
+/* WhatsApp: smaller, no endless ring animation */
+.flt-wa::before{display:none}
+.flt-b{width:52px;height:52px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+@media (max-width:1000px){.rail-in{padding-left:16px;padding-right:16px;gap:12px}.pc-img{border-radius:12px}.pc-b{padding:10px 1px 0}.pc-n{font-size:13.5px}.pc-add{width:34px;height:34px}.cg-t{padding:46px 48px 14px 14px}.cg-t b{font-size:12.5px}.flt-b{width:48px;height:48px}}
+/* calm badges everywhere (no loud red/green pills) */
+.bd-off{background:var(--ink);color:#fff}
+.bd-stock{background:#f1ede8;color:#3d6b4f}
+.bd-stock::before{content:"";width:6px;height:6px;border-radius:50%;background:#3aa86b;margin-right:3px}
+.bd-stock.no{background:#f4eeee;color:#9a3b3b}.bd-stock.no::before{background:#c94a4a}

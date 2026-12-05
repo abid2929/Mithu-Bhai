@@ -145,44 +145,64 @@
   });
 
   // ---------- Auto-scrolling product rows (pause on touch/hover) ----------
+  // One shared animation loop; only rows on screen move; no layout reads per frame.
+  const rails = [];
+  let loopOn = false, lastT = 0;
+  const loop = t => {
+    const dt = Math.min(50, t - (lastT || t)); lastT = t;
+    let any = false;
+    if (!document.hidden) for (const o of rails) {
+      if (!o.vis) continue; any = true;
+      if (o.over || t < o.paused || o.half <= 0) continue;
+      o.pos += o.dir * dt * o.speed;
+      if (o.pos >= o.half) o.pos -= o.half; else if (o.pos <= 0) o.pos += o.half;
+      const px = Math.round(o.pos);
+      if (px !== o.px) { o.px = px; o.tr.scrollLeft = px; }
+    }
+    if (any) requestAnimationFrame(loop); else { loopOn = false; lastT = 0; }
+  };
+  const kick = () => { if (!loopOn) { loopOn = true; lastT = 0; requestAnimationFrame(loop); } };
+  const railIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+    const o = e.target._rail; if (!o) return;
+    o.vis = e.isIntersecting && e.target.offsetParent !== null;
+    if (o.vis) { o.setup(); kick(); }
+  }), { rootMargin: '60px 0px' }) : null;
   $$('[data-auto]').forEach(r => {
     const tr = $('.rail-in', r); if (!tr) return;
     const kids = Array.from(tr.children);
     if (kids.length < 3) return;
     const L = $('[data-rail-prev]', r), R = $('[data-rail-next]', r);
+    const o = { tr, dir: r.classList.contains('rail-rev') ? -1 : 1, pos: 0, px: -1, half: 0, paused: 0, over: false, vis: false, ready: false,
+      speed: window.innerWidth < 700 ? 0.03 : 0.04 };
+    const hold = ms => { o.paused = performance.now() + ms; };
     L?.addEventListener('click', () => { hold(2500); tr.scrollBy({ left: -tr.clientWidth * .8, behavior: 'smooth' }); });
     R?.addEventListener('click', () => { hold(2500); tr.scrollBy({ left: tr.clientWidth * .8, behavior: 'smooth' }); });
-    if (RM) return;
-    // clone once so the row can loop forever
-    kids.forEach(k => { const c = k.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('a,button', c).forEach(x => x.tabIndex = -1); tr.appendChild(c); });
-    const dir = r.classList.contains('rail-rev') ? -1 : 1;
-    let pos = 0, paused = 0, vis = false, half = 0, last = 0;
-    const measure = () => { half = tr.scrollWidth / 2; if (dir < 0 && pos === 0) { pos = half; tr.scrollLeft = pos; } };
-    function hold(ms) { paused = performance.now() + ms; }
-    ['pointerdown', 'touchstart', 'wheel'].forEach(ev => tr.addEventListener(ev, () => hold(3000), { passive: true }));
-    let over = false;
-    r.addEventListener('mouseenter', () => over = true); r.addEventListener('mouseleave', () => { over = false; hold(400); });
-    const io = new IntersectionObserver(es => es.forEach(e => vis = e.isIntersecting), { rootMargin: '100px' }); io.observe(r);
-    const step = t => {
-      const dt = Math.min(50, t - (last || t)); last = t;
-      if (vis && !over && t > paused && !document.hidden && half > 0) {
-        if (Math.abs(tr.scrollLeft - pos) > 3) pos = tr.scrollLeft; // user moved it
-        pos += dir * dt * (window.innerWidth < 700 ? 0.035 : 0.045);
-        if (pos >= half) pos -= half; if (pos <= 0) pos += half;
-        tr.scrollLeft = pos;
-      } else pos = tr.scrollLeft;
-      requestAnimationFrame(step);
+    if (RM || !railIO) return;
+    o.measure = () => { o.half = tr.scrollWidth / 2; if (o.dir < 0 && o.pos === 0) o.pos = o.half; };
+    // clone the cards only when the row is first seen (keeps the page light)
+    o.setup = () => {
+      if (o.ready) return; o.ready = true;
+      const frag = document.createDocumentFragment();
+      kids.forEach(k => { const c = k.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('a,button', c).forEach(x => x.tabIndex = -1); $$('img', c).forEach(im => im.loading = 'lazy'); frag.appendChild(c); });
+      tr.appendChild(frag); o.measure();
     };
-    measure(); window.addEventListener('resize', measure); window.addEventListener('load', measure);
-    requestAnimationFrame(step);
+    // when the visitor swipes/scrolls the row, pick up from where they left it
+    ['pointerdown', 'touchstart', 'wheel'].forEach(ev => tr.addEventListener(ev, () => { hold(3000); o.user = true; }, { passive: true }));
+    tr.addEventListener('scroll', () => { if (o.user || performance.now() < o.paused) { o.pos = tr.scrollLeft; o.px = Math.round(o.pos); } }, { passive: true });
+    tr.addEventListener('touchend', () => { o.user = false; hold(2500); }, { passive: true });
+    tr.addEventListener('pointerup', () => { o.user = false; }, { passive: true });
+    r.addEventListener('mouseenter', () => o.over = true); r.addEventListener('mouseleave', () => { o.over = false; o.user = false; o.pos = tr.scrollLeft; hold(400); });
+    r._rail = o; rails.push(o); railIO.observe(r);
   });
+  let rsz; window.addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => rails.forEach(o => o.ready && o.measure()), 200); });
+  window.addEventListener('load', () => rails.forEach(o => o.ready && o.measure()));
 
   // ---------- Trending tabs ----------
   $$('[data-tab]').forEach(b => b.addEventListener('click', () => {
     const box = b.closest('section');
     $$('[data-tab]', box).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
     $$('.tabp', box).forEach(p => p.classList.toggle('on', p.id === b.dataset.tab));
-    window.dispatchEvent(new Event('resize'));
+    $$('.tabp [data-auto]', box).forEach(r => { const o = r._rail; if (!o) return; o.vis = r.offsetParent !== null; if (o.vis) { o.setup(); o.measure(); kick(); } });
   }));
 
   // ---------- Hero video: sound toggle + play only when visible ----------
@@ -198,13 +218,16 @@
 
   // ---------- Scroll progress + gentle parallax ----------
   const prog = $('#prog'), ghost = $('.deals-ghost');
+  let parQ = false, ghostOn = false;
+  if (ghost && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => ghostOn = e.isIntersecting)).observe(ghost);
   const par = () => {
+    parQ = false;
     const h = document.documentElement.scrollHeight - innerHeight;
     if (prog) prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
-    if (RM) return;
-    if (ghost) { const r = ghost.getBoundingClientRect(); ghost.style.setProperty('--x', ((r.top - innerHeight) * 0.25).toFixed(1) + 'px'); }
+    if (RM || !ghost || !ghostOn) return;
+    const r = ghost.getBoundingClientRect(); ghost.style.setProperty('--x', ((r.top - innerHeight) * 0.25).toFixed(1) + 'px');
   };
-  window.addEventListener('scroll', par, { passive: true }); par();
+  window.addEventListener('scroll', () => { if (!parQ) { parQ = true; requestAnimationFrame(par); } }, { passive: true }); par();
 
   // ---------- Category tiles: soft tilt following the cursor (PC) ----------
   if (!RM && matchMedia('(hover:hover)').matches) $$('.cg').forEach(c => {
