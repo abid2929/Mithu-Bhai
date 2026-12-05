@@ -1285,3 +1285,97 @@ body{background:#fff;color:var(--ink)}
 .sum-n svg{vertical-align:-3px;margin-right:6px}
 .sum-n .bn{display:block;margin-top:2px}
 .lh .wrap,.pg-hd .wrap{max-width:var(--wrap)}
+/* ===== v4.5: Lukaz-style colour + type system (green) ===== */
+:root{--lg:#1c6b45;--lg2:#2ccf74;--lg3:#7fe3a9;--mint:#e8f3ec;--ftg:#1d5a3a;--dk:#0e0f13;--g:#1c6b45;--g2:#2ccf74;--acc:#1c6b45;--acc2:#2ccf74}
+/* header */
+.hdr .logo .wm b,.logo .wm b{color:var(--lg)!important;-webkit-text-fill-color:var(--lg)!important;background:none!important;letter-spacing:.14em}
+.ft .logo .wm b{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.nav a{border:1px solid #e3e3e3!important;border-radius:10px!important;background:#fff!important;color:#111!important}
+.nav a:hover,.nav a.on{border-color:var(--lg)!important;color:var(--lg)!important}
+.nav a svg{color:var(--lg)}
+.cnt{background:var(--lg)!important;color:#fff!important}
+/* headings like Lukaz: heavy, uppercase, tight */
+.h4{font-family:'Outfit',sans-serif!important;font-weight:800!important;text-transform:uppercase;letter-spacing:-.015em!important;line-height:1!important;font-size:clamp(28px,3.2vw,50px)!important}
+.h4-l{text-transform:none}
+.h4-u{text-transform:uppercase!important}
+.sub4{text-align:center;color:#555;font-size:15px;margin:-6px auto 26px;max-width:560px}
+.sec4 .wrap>.h4+.sub4{margin-top:-4px}
+/* product cards */
+.pc-st,.pc .pst,.pc-stock{background:#e3f5ea!important;color:#1d8a4c!important}
+.pc-badge,.pc-bd{background:#0e0e0e!important}
+.btn-acc,.btn.btn-acc{background:var(--lg)!important;border-color:var(--lg)!important;color:#fff!important}
+.btn-acc:hover{background:#155636!important}
+/* category band mint */
+.cat4{background:var(--mint)!important}
+.cc{box-shadow:0 1px 0 rgba(0,0,0,.02)!important}
+.cc-go{background:#f1f1f1}
+.cc:hover .cc-go{background:var(--lg);color:#fff}
+/* tabs */
+.tabs4 button.on,.tabs4 button[aria-selected="true"]{background:#0e0e0e!important;color:#fff!important;border-color:#0e0e0e!important}
+/* dark section like Lukaz */
+.dk4{background:var(--dk)!important}
+.dk-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.dk-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dk4 .chip4{background:transparent;border:1px solid #2a2b31;color:#cfd0d4;font-family:var(--mono);font-size:11.5px;border-radius:8px;padding:9px 12px}
+.dk4 .chip4 b{color:var(--lg2);font-weight:700}
+.pill4-g{background:var(--lg2)!important;border-color:var(--lg2)!important;color:#05170d!important;font-weight:800}
+.pill4-g:hover{background:#4fe08f!important}
+.dk-info{display:flex;align-items:center;gap:14px;border:1px solid #23242a;background:#121318;border-radius:12px;padding:14px 18px;margin:22px 0 18px}
+.dk-info .dk-ic{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;background:rgba(44,207,116,.12);color:var(--lg2);flex:0 0 auto}
+.dk-info b{display:block;color:#fff;font-size:14px;font-weight:700}
+.dk-info small{display:block;font-family:var(--mono);font-size:11px;color:#8a8b92;margin-top:3px}
+.gtag{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--lg2);border:1px solid rgba(44,207,116,.45);border-radius:20px;padding:2px 8px;margin-left:8px;vertical-align:1px}
+.dk-info .dk-tags{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+.dk-info .dk-tags i{font-style:normal;font-family:var(--mono);font-size:11px;color:#b9bac0;display:inline-flex;align-items:center;gap:6px}
+.dk-info .dk-tags svg{color:var(--lg2)}
+.eyb{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lg2);margin-bottom:12px}
+.dk-f small{display:block;font-family:var(--mono);font-size:10.5px;color:#7f8087;margin-top:3px;font-weight:400}
+.dk-split{background:#121318!important;border-color:#23242a!important}
+.dk4 .pill4:not(.pill4-g){background:transparent;border:1px solid #34353c;color:#fff}
+.dk4 .pill4:not(.pill4-g):hover{border-color:#fff}
+.fl-cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-family:var(--mono);font-size:11.5px;color:#8a8b92}
+.fl-cap span:first-child{display:inline-flex;align-items:center;gap:6px;color:#b9bac0}
+.fl-cap svg{color:var(--lg2)}
+.dk4 .chip4 svg{color:var(--lg2)}
+/* showroom card */
+.ol-tag{background:#0e0e0e!important;color:#fff!important}
+.ol-f a{color:var(--lg)!important}
+/* ===== footer like Lukaz: green ===== */
+.ft.ft6{background:var(--ftg)!important;color:#d6eadf;position:relative;overflow:hidden}
+.ft6 .ft-wm{position:absolute;left:0;right:0;top:120px;text-align:center;pointer-events:none;z-index:0}
+.ft6 .ft-wm span{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(120px,26vw,520px);line-height:.85;color:rgba(255,255,255,.045);letter-spacing:-.03em;white-space:nowrap;text-transform:uppercase}
+.ft6 .wrap{position:relative;z-index:1}
+.ft6 .ft-news{display:grid;grid-template-columns:1fr minmax(320px,560px);gap:36px;align-items:center;margin-top:40px;padding:38px 40px;border-radius:18px;background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.ft.ft6 .fn-t h3{color:#fff!important;text-transform:uppercase;font-size:clamp(24px,2.4vw,34px)!important}
+.ft6 .fn-t p{color:#cfe6d8}
+.ft6 .fn-f input{background:#fff!important;border:0!important;color:#111!important;border-radius:10px;height:50px}
+.ft6 .fn-f input::placeholder{color:#888}
+.ft6 .fn-f .btn{background:#123f28!important;color:#fff!important;border-radius:10px;height:50px;display:inline-flex;align-items:center;gap:8px}
+.ft6 .fn-f .btn:hover{background:#0c2e1d!important}
+.ft6 .fn-s{flex-basis:100%;margin:4px 0 0;font-size:11.5px;line-height:1.6;color:#b7d6c4}
+.ft6 .fn-s a{color:#fff;text-decoration:underline}
+.ft6 .fn-m{color:#fff}
+.ft6 .ft-grid{grid-template-columns:1.4fr 1fr 1fr 1fr 1fr!important;gap:36px;padding-top:56px}
+.ft.ft6 h3{color:var(--lg3)!important;font-family:var(--mono)!important;font-size:11px!important;letter-spacing:.16em;text-transform:uppercase}
+.ft6 ul a,.ft6 ul span{color:#fff}
+.ft6 ul a:hover{color:var(--lg3)}
+.ft6 .ft-ic li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.ft6 .ft-ic svg{flex:0 0 auto;margin-top:2px;color:var(--lg3)}
+.ft6 .appb{background:#123f28;border-color:rgba(255,255,255,.18)}
+.ft6 .app-soon{color:#a6cdb7}
+.ft6 .ft-pay{border-top:1px solid rgba(255,255,255,.12)!important;margin-top:44px;align-items:center}
+.ft6 .fp-l{flex-direction:column;align-items:flex-start;gap:12px}
+.ft6 .fp-h{color:#fff!important;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.ft6 .pt{font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:7px;padding:6px 11px;background:rgba(0,0,0,.12)}
+.ft6 .fp-r{font-family:var(--mono);font-size:11px;color:var(--lg3)}
+.ft6 .ft-bot{background:transparent!important;border-top:1px solid rgba(255,255,255,.12)!important}
+.ft6 .fb-row p{font-family:var(--mono);font-size:11px;color:var(--lg3)!important}
+.ft6 .credit{opacity:.8}
+.ft6 .cr-l{color:#cfe6d8}
+.ft6 .cr{color:#fff}
+@media (max-width:1100px){.ft6 .ft-grid{grid-template-columns:1fr 1fr!important}.ft6 .ft-grid>div:first-child,.ft6 .ft-app{grid-column:1/-1}}
+@media (max-width:1000px){.ft6 .ft-news{grid-template-columns:1fr;padding:26px 20px;margin-top:28px}.ft6 .ft-wm{top:220px}.dk-info{flex-wrap:wrap}.dk-info .dk-tags{margin-left:0}.ft6 .fb-row{flex-direction:column;text-align:center}}
+.hero4.hero-def .hero-media{background:#060807!important}
+.ft6 .ft-wm span{color:rgba(255,255,255,.03)}
+.rail[data-rail] .rail-in{justify-content:safe center}
+@media (max-width:1000px){.rail[data-rail] .rail-in{justify-content:start}}
