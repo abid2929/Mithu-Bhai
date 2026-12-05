@@ -1,18 +1,19 @@
 <div align="center">
 
-# 👞 Mithu Bhai
+# 👞 MITHU VHAI
 
 **Premium footwear store website for Dhaka: Chelsea boots, sneakers, boots, loafers, formal and half shoes, and a women's collection.**
 
 [🛍️ Live demo](https://abid2929.github.io/Mithu-Bhai/) · [🌐 mithuvhai.com](https://mithuvhai.com/) · [👤 Developer](https://github.com/abid2929)
 
-<img src=".github/cover.jpg" alt="Mithu Bhai website on PC and phone" width="100%">
+<img src=".github/cover.jpg" alt="MITHU VHAI website on PC and phone" width="100%">
 
 </div>
 
 ## ✨ Features
 
-- Cinematic video hero, category pill menu and trending tabs
+- Luxury ivory and espresso design with a cinematic brand video hero
+- Smooth auto-scrolling product rows, trending tabs and category tiles
 - A shop page with filters (category, price, size) and sorting
 - A page for every product, with a wishlist, cart and cash on delivery
 - WhatsApp ordering and order tracking

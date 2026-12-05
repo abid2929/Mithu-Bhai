@@ -7,11 +7,19 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Unbounded';
+  font-family: 'Fraunces';
   font-style: normal;
-  font-weight: 400 900;
+  font-weight: 300 700;
   font-display: swap;
-  src: url(../fonts/unbounded-latin.woff2) format('woff2');
+  src: url(../fonts/fraunces-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url(../fonts/fraunces-italic-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -77,7 +85,7 @@
   src: url(../fonts/hind-siliguri-700-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* ===== MITHU BHAI: tokens ===== */
+/* ===== MITHU VHAI: tokens ===== */
 :root{
   --ink:#121110;--ink2:#2b2926;--mut:#77726b;--line:#ebe8e3;--soft:#f3f2ef;--paper:#fff;
   --acc:#b5652a;--acc2:#e09a5c;--dark:#0e0d0c;--red:#d23b2f;--green:#1f8a4c;
@@ -308,7 +316,7 @@ h2.split .w>span{display:inline-block;transform:translateY(110%);transition:tran
 /* ===== Categories ===== */
 .cgs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
 .cg{position:relative;display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.cg.reveal{transition:opacity .8s var(--ease) var(--d),transform .5s var(--ease),box-shadow .5s}
+.cg.reveal{transition:opacity .8s var(--ease) var(--dl,0s),transform .5s var(--ease),box-shadow .5s}
 .cg:hover{box-shadow:var(--sh2)}
 .cg-im{display:block;aspect-ratio:3/4;overflow:hidden;background:var(--soft)}
 .cg-im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
@@ -572,7 +580,7 @@ h2.split .w>span{display:inline-block;transform:translateY(110%);transition:tran
 /* ===== Motion ===== */
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .js .reveal:not(.vis){opacity:0;transform:translateY(30px)}
-.reveal{transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+.reveal{transition:opacity .9s var(--ease) var(--dl,0s),transform .9s var(--ease) var(--dl,0s)}
 .reveal.vis{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal,.rail{opacity:1;transform:none}h2.split .w>span{transform:none}}
 
@@ -719,3 +727,109 @@ h2.split .w>span{display:inline-block;transform:translateY(110%);transition:tran
 .bd-stock{background:#f1ede8;color:#3d6b4f}
 .bd-stock::before{content:"";width:6px;height:6px;border-radius:50%;background:#3aa86b;margin-right:3px}
 .bd-stock.no{background:#f4eeee;color:#9a3b3b}.bd-stock.no::before{background:#c94a4a}
+/* =====================================================================
+   MITHU VHAI v2 — LUXURY THEME (ivory, espresso, champagne bronze)
+   ===================================================================== */
+:root{
+  --ink:#16120e;--ink2:#2c251f;--mut:#7d746a;--line:#e6dfd5;--soft:#efe9e0;--paper:#f8f5f0;
+  --acc:#9b7146;--acc2:#c9a57a;--dark:#120e0b;--red:#9b3b2e;--green:#3f6b4f;
+  --r:6px;--rs:4px;--sh:0 18px 40px rgba(22,18,14,.08);--sh2:0 26px 60px rgba(22,18,14,.16);
+  --d:'Fraunces',Georgia,'Times New Roman',serif;
+  --ease:cubic-bezier(.19,1,.22,1);
+}
+body{background:var(--paper);letter-spacing:.005em}
+::selection{background:var(--ink);color:var(--paper)}
+.prog{height:2px;background:var(--acc)}
+/* buttons: tailored, squared, uppercase */
+.btn{border-radius:2px;text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:600;min-height:50px;padding:12px 30px}
+.btn::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent)}
+.btn-dark{background:var(--ink)}
+.btn-dark:hover{background:var(--acc);box-shadow:none}
+.btn-acc{background:var(--ink);color:var(--paper)}
+.btn-acc:hover{background:var(--acc);box-shadow:none}
+.btn-line{background:transparent;border-color:var(--ink)}
+.btn-white{border-radius:2px}
+.btn-glass{background:transparent;border-color:rgba(255,255,255,.7);backdrop-filter:none;-webkit-backdrop-filter:none}
+.btn-glass:hover{background:#fff;color:var(--ink)}
+.bd{border-radius:2px;letter-spacing:.12em;text-transform:uppercase;font-size:9.5px}
+/* header: airy, hairline, editorial nav */
+.hdr{background:rgba(248,245,240,.96);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid transparent}
+.hdr.scrolled{border-bottom-color:var(--line);box-shadow:none}
+.wm b{font-weight:600;letter-spacing:.34em;background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
+.nav{background:transparent!important;box-shadow:none!important;gap:4px}
+.nav a{background:transparent!important;color:var(--ink2);border-radius:0;font-size:11.5px;text-transform:uppercase;letter-spacing:.16em;font-weight:500;padding:10px 12px;position:relative}
+.nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1);transform-origin:left}
+.nav a.on{color:var(--ink)!important;box-shadow:none!important}
+.pills a{border-radius:2px;background:transparent;border-color:var(--line);font-size:12px;letter-spacing:.06em}
+.pills a.on{background:var(--ink);color:var(--paper)}
+/* hero */
+.hero{background:var(--dark)}
+.hero-cta .btn{min-height:48px}
+.hero-snd{border-radius:2px;backdrop-filter:none;-webkit-backdrop-filter:none}
+/* marquee: ivory ribbon, serif italic */
+.mq{background:var(--paper);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mq-t{font-family:var(--d);font-style:italic;font-weight:400;text-transform:none;letter-spacing:.01em;font-size:17px;padding:16px 0;gap:42px}
+.mq-t i{color:var(--acc);font-style:normal}
+/* headings: refined serif, sentence case */
+.sec{padding-top:clamp(64px,8vw,112px)}
+.sh h2,.sh-c h2.big{font-family:var(--d);text-transform:none;font-weight:350;letter-spacing:-.02em;font-variation-settings:"opsz" 120}
+.sh h2{font-size:clamp(28px,3.2vw,46px)}
+.sh-c h2.big{font-size:clamp(38px,5.6vw,84px);font-weight:300}
+.sh-k{font-size:10.5px;letter-spacing:.32em;color:var(--acc);font-weight:600}
+.sh-p{font-family:var(--d);font-style:italic;font-size:clamp(16px,1.4vw,19px);color:var(--mut)}
+.sh-a{border-radius:0;border:0;border-bottom:1px solid var(--ink);padding:6px 2px;text-transform:uppercase;letter-spacing:.16em;font-size:11px}
+.sh-a:hover{background:transparent;color:var(--acc);border-color:var(--acc)}
+.tabs button{border-radius:0;border:0;border-bottom:1px solid transparent;background:transparent!important;color:var(--mut);text-transform:uppercase;letter-spacing:.16em;font-size:11px;padding:10px 4px;margin:0 10px;box-shadow:none!important}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--ink)}
+/* product cards */
+.pc-img{border-radius:var(--r);background:var(--soft)}
+.pc-img img{transition:transform 1.6s var(--ease)}
+.pc-cat{color:var(--acc);font-size:9.5px;letter-spacing:.24em}
+.pc-n{font-family:var(--d);font-weight:400;font-size:17px;letter-spacing:-.005em}
+.pc-p b{font-weight:500;font-size:14.5px;letter-spacing:.02em}
+.pc-add{border-radius:2px;border-color:var(--line)}
+.pc-wl{border-radius:2px;background:rgba(248,245,240,.9)}
+/* categories */
+.cg{border-radius:var(--r);background:var(--dark)}
+.cg-t b{font-family:var(--d);font-weight:400;text-transform:none;letter-spacing:0;font-size:clamp(18px,1.6vw,22px)}
+.cg-t small{letter-spacing:.18em;text-transform:uppercase;font-size:9.5px;margin-top:6px}
+.cg-go{border-radius:2px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
+.cg:hover .cg-go{background:#fff;color:var(--ink);transform:none}
+/* exclusive deals band */
+.deals{background:var(--dark)}
+.deals-t h2{font-family:var(--d);font-weight:300;letter-spacing:-.02em;text-transform:none}
+.deals-ghost{font-family:var(--d);font-style:italic;font-weight:300;opacity:.08}
+.rail-dark .pc-img{background:#211b16}
+.rail-dark .pc-cat{color:var(--acc2)}
+/* perks + footer */
+.perks{background:var(--paper);border-top:1px solid var(--line)}
+.pk .pk-i{border-radius:2px;background:transparent;border:1px solid var(--line);color:var(--acc)}
+.ft{background:var(--dark)}
+.ft-big span{font-family:var(--d);font-weight:300;font-style:italic;letter-spacing:-.03em;text-transform:none}
+.ft h3{letter-spacing:.24em;font-size:10.5px;color:var(--acc2)}
+/* listing + product page */
+.lh{background:var(--soft)}
+.lh h1,.pi h1,.cartp h1,.co-hd h1{font-family:var(--d);font-weight:350;text-transform:none;letter-spacing:-.02em}
+.pi-cat{color:var(--acc)}
+.pi-pr b{font-weight:500}
+.szs button{border-radius:2px}
+.szs button.on{background:var(--ink);color:var(--paper)}
+.chip,.pager a,.tb-s select,.fld input,.fld textarea,.opt{border-radius:2px}
+.toast{border-radius:2px}
+/* reveal: softer, longer luxury easing */
+.reveal{transition-duration:1.2s}
+h2.split .w>span{transition:transform 1.2s var(--ease) calc(var(--i)*90ms)}
+.flt-wa{background:#1f9d55}
+@media (max-width:1000px){
+  .sec{padding-top:56px}
+  .mq-t{font-size:15px;padding:13px 0}
+  .pc-n{font-size:15px}
+  .sh h2{font-size:26px}
+  .sh-c h2.big{font-size:40px}
+}
+.iu{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:1000px){.hero-cta .btn{min-height:42px;padding:9px 18px;font-size:10.5px;letter-spacing:.14em}.pc-img{border-radius:4px}}
+.ft-logo .wm b,.ft .wm b{color:#f3ece4}.pc-wl{color:var(--ink)}
+@media (min-width:1001px) and (max-width:1560px){.nav a{padding:10px 8px;letter-spacing:.12em;font-size:11px}.nav a::after{left:8px;right:8px}}
+@media (min-width:1001px) and (max-width:1240px){.nav{display:none!important}}
