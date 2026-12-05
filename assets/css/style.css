@@ -1093,3 +1093,19 @@ body{background:#fff;color:var(--ink)}
 .ft a:hover{color:#fff}
 .pays i,.pays span,.ft-pay span{font-family:var(--mono)}
 .btn{border-radius:10px!important}
+
+/* v4.1: quieter payment chips, tabs, less copy */
+.ft-pay{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid #222;padding-top:22px;padding-bottom:22px}
+.ft-pay>span{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}
+.payb{display:flex;flex-wrap:wrap;gap:8px}
+.pt{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#d6d6d6;border:1px solid #333;border-radius:6px;padding:5px 9px;background:transparent}
+.pb{display:none!important}
+.tabs4{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:-6px 0 26px}
+.tabs4 button{border:1px solid #e3e3e3;background:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:500;color:#333;cursor:pointer;transition:all .2s}
+.tabs4 button:hover{border-color:#111}
+.tabs4 button.on{background:#111;border-color:#111;color:#fff}
+@media (max-width:700px){.tabs4{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 0 4px;scrollbar-width:none}.tabs4::-webkit-scrollbar{display:none}.tabs4 button{flex:0 0 auto;font-size:12px;padding:7px 13px}}
+.sty4{padding-top:clamp(48px,5vw,72px)}
+.ft-brand>p{max-width:300px}
+.ft-info small{display:none}
+.pi-pay .pt,.co .pt{color:#333;border-color:#ddd}
