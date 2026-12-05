@@ -144,54 +144,44 @@
     h.innerHTML = words.map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
   });
 
-  // ---------- Auto-sliding product rows ----------
-  // Calm step slider: every few seconds the row glides one shoe to the left using the
-  // browser's own smooth scroll, then rests. Nothing moves between steps, so there is no
-  // per-frame work and no shaking on any PC or phone. Loops forever with invisible clones.
-  // Pauses on hover, touch and while the row is off screen; visitors can still swipe it.
+  // ---------- Auto-scrolling first row (one row only) ----------
+  // A single slow CSS-transform marquee: the browser's compositor moves it, the page does no
+  // work per frame. Runs only while the row is on screen; pauses on hover or touch.
   const railIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
     const r = e.target; if (!r._rail) return;
     const on = e.isIntersecting && r.offsetParent !== null;
     if (on) r._rail.setup();
-    r._rail.vis = on;
-  }), { threshold: .25 }) : null;
+    r.classList.toggle('run', on);
+  }), { rootMargin: '60px 0px' }) : null;
   const rails = [];
   $$('[data-auto]').forEach(r => {
     const tr = $('.rail-in', r); if (!tr) return;
     const kids = Array.from(tr.children);
-    if (kids.length < 3) return;
-    const L = $('[data-rail-prev]', r), R = $('[data-rail-next]', r);
-    const o = { ready: false, vis: false, held: 0 };
-    const hold = ms => { o.held = Date.now() + ms; };
-    const step = () => { const c = kids[0]; return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(tr).columnGap) || 0) : tr.clientWidth * .8; };
-    const half = () => o.clone0 ? o.clone0.offsetLeft - kids[0].offsetLeft : 1e9;
-    const jump = d => { tr.style.scrollBehavior = 'auto'; tr.scrollLeft += d; tr.style.scrollBehavior = ''; };
-    const wrap = () => { const h = half(); if (o.ready && tr.scrollLeft >= h - 2) jump(-h); };
-    L?.addEventListener('click', () => { hold(5000); if (o.ready && tr.scrollLeft < 4) jump(half()); tr.scrollBy({ left: -step(), behavior: 'smooth' }); });
-    R?.addEventListener('click', () => { hold(5000); wrap(); tr.scrollBy({ left: step(), behavior: 'smooth' }); });
-    o.setup = () => {};
-    if (RM || !railIO) return;
+    if (kids.length < 3 || RM || !railIO) return;
+    const o = { ready: false };
+    o.measure = () => { if (!o.tk) return; const half = o.tk.scrollWidth / 2; o.tk.style.setProperty('--dur', Math.max(24, half / (innerWidth < 700 ? 34 : 46)).toFixed(1) + 's'); };
     o.setup = () => {
       if (o.ready) return; o.ready = true;
-      kids.forEach((k, i) => { const c = k.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('a,button', c).forEach(x => x.tabIndex = -1); if (!i) o.clone0 = c; tr.appendChild(c); });
-      r.classList.add('auto');
+      const tk = document.createElement('div'); tk.className = 'rail-track';
+      kids.forEach(k => tk.appendChild(k));
+      kids.forEach(k => { const c = k.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('a,button', c).forEach(x => x.tabIndex = -1); $$('img', c).forEach(im => { im.loading = 'eager'; im.decoding = 'async'; }); tk.appendChild(c); });
+      $$('img', tk).forEach(im => { im.loading = 'eager'; });
+      tr.appendChild(tk); o.tk = tk; r.classList.add('marq'); o.measure();
     };
-    o.tick = () => {
-      if (!o.ready || !o.vis || Date.now() < o.held || r.matches(':hover') || document.hidden) return;
-      wrap(); tr.scrollBy({ left: step(), behavior: 'smooth' });
-    };
-    ['pointerdown', 'touchstart', 'wheel'].forEach(ev => tr.addEventListener(ev, () => hold(6000), { passive: true }));
-    tr.addEventListener('scroll', () => { clearTimeout(o.st); o.st = setTimeout(wrap, 160); }, { passive: true });
+    let t; const hold = ms => { r.classList.add('hold'); clearTimeout(t); t = setTimeout(() => r.classList.remove('hold'), ms); };
+    ['touchstart', 'pointerdown'].forEach(ev => tr.addEventListener(ev, () => hold(3000), { passive: true }));
+    $$('.arr', r).forEach(a => a.style.display = 'none');
     r._rail = o; rails.push(o); railIO.observe(r);
   });
-  if (rails.length) setInterval(() => rails.forEach(o => o.tick && o.tick()), 2800);
+  let rsz; window.addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => rails.forEach(o => o.measure()), 200); });
+  window.addEventListener('load', () => rails.forEach(o => o.measure()));
 
   // ---------- Trending tabs ----------
   $$('[data-tab]').forEach(b => b.addEventListener('click', () => {
     const box = b.closest('section');
     $$('[data-tab]', box).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
     $$('.tabp', box).forEach(p => p.classList.toggle('on', p.id === b.dataset.tab));
-    $$('.tabp [data-auto]', box).forEach(r => { const o = r._rail; if (!o) return; const on = r.offsetParent !== null; if (on) { o.setup(); o.held = Date.now() + 1500; } o.vis = on; });
+    
   }));
 
   // ---------- Hero video: sound toggle + play only when visible ----------

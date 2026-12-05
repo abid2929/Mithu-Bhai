@@ -1163,3 +1163,11 @@ body{background:#fff;color:var(--ink)}
   .ft-grid{gap:26px!important}
 }
 .btn.bn{font-family:'Outfit',sans-serif!important}
+
+/* v4.3: short hero banner (owner's size), crisp, no sound button; first row = smooth marquee */
+@media (min-width:1001px){.hero4 .hero-media{height:clamp(300px,38vh,430px)!important}}
+.hero-shade{background:linear-gradient(180deg,rgba(0,0,0,0) 70%,rgba(0,0,0,.25))!important}
+.hero-snd{display:none!important}
+.rail.marq .rail-in{display:block;overflow:hidden!important;scroll-snap-type:none!important}
+.rail.marq .rail-track{gap:16px;padding-right:16px}
+@media (max-width:1000px){.rail.marq .rail-track{gap:10px;padding-right:10px}}
