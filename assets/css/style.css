@@ -927,3 +927,11 @@ body{font-weight:500}
 .pc-img img{transition:transform .6s ease;will-change:auto}
 .rail .rail-in{scroll-behavior:smooth}
 .rail-in{will-change:auto}
+
+/* hero text over an owner-uploaded video (default video has the name built in) */
+.hero-txt{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f6ead9;pointer-events:none;padding:0 20px 40px}
+.hero-txt h1{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.18em;font-size:clamp(26px,4.2vw,64px);margin:0;text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.hero-txt p{margin:12px 0 0;font-size:clamp(10px,1vw,13px);letter-spacing:.32em;text-transform:uppercase;font-weight:600;opacity:.9}
+@media (max-width:1000px){.hero-txt{padding-bottom:56px}.hero-txt p{letter-spacing:.2em}}
+@media (min-width:1001px){.mq-t{font-size:clamp(13px,1vw,16px);gap:clamp(16px,2vw,40px)}}
+@media (min-width:1001px) and (max-width:1500px){.mq-t>span:nth-of-type(n+5),.mq-t>i:nth-of-type(n+4){display:none}}
