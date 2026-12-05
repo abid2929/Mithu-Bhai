@@ -306,7 +306,7 @@
       if (b) { ssSize = b.dataset.ssz; $$('[data-ssz]', ss).forEach(x => x.classList.toggle('on', x === b)); return; }
       const go = e.target.closest('[data-ss-add],[data-ss-buy]');
       if (go && ssP) {
-        if (!ssSize) { const bx = $('[data-ss-sizes]', ss); bx.classList.remove('shake'); void bx.offsetWidth; bx.classList.add('shake'); toast('আগে সাইজ বাছাই করুন'); return; }
+        if (!ssSize) { const bx = $('[data-ss-sizes]', ss); bx.classList.remove('shake'); void bx.offsetWidth; bx.classList.add('shake'); toast('Please select a size first'); return; }
         addItem(ssP, ssSize, 1);
         if (go.matches('[data-ss-buy]')) { location.href = C.base + 'checkout'; return; }
         close(); toast('Added to cart'); renderCart();
@@ -331,7 +331,7 @@
     const need = () => {
       if (szBox && !size) {
         szBox.classList.remove('shake'); void szBox.offsetWidth; szBox.classList.add('shake');
-        szBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('আগে সাইজ বাছাই করুন'); return true;
+        szBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('Please select a size first'); return true;
       }
       return false;
     };
@@ -361,14 +361,14 @@
   function renderCheckout() {
     const box = $('[data-co-items]'); if (!box) return;
     const f = $('[data-checkout]');
-    if (!cart.length) { box.innerHTML = `<p class="sum-n bn">আপনার কার্ট খালি। <a href="${C.base}shop"><b>জুতা দেখুন</b></a></p>`; }
+    if (!cart.length) { box.innerHTML = `<p class="sum-n">Your cart is empty. <a href="${C.base}shop"><b>Shop shoes</b></a></p>`; }
     else box.innerHTML = cart.map(x => `<div class="sum-i"><img src="${esc(x.img)}" alt="" width="52" height="65"><span>${esc(x.name)}${x.size ? ' <small>(' + esc(x.size) + ')</small>' : ''} × ${x.qty}</span><b>${tk(x.price * x.qty)}</b></div>`).join('');
     const D = window.DELIV || { in: 0, out: 0, free: 0 };
     const area = $('input[name=area]:checked', f);
     const sub = total(), free = cart.some(x => x.free) || (D.free > 0 && sub >= D.free);
     const del = !cart.length ? 0 : free ? 0 : (area && area.value === 'outside' ? D.out : D.in);
     $('[data-co-sub]').textContent = tk(sub);
-    $('[data-co-del]').textContent = (free || del === 0) && cart.length ? 'ফ্রি' : tk(del);
+    $('[data-co-del]').textContent = (free || del === 0) && cart.length ? 'Free' : tk(del);
     $('[data-co-total]').textContent = tk(sub + del);
     $('[data-items]', f).value = JSON.stringify(cart.map(x => ({ id: x.id, qty: x.qty, size: x.size })));
     const pay = $('input[name=pay]:checked', f); const trx = $('[data-trx]', f);
@@ -388,13 +388,13 @@
       if (v('address').length < 6) bad.push('address');
       const pay = $('input[name=pay]:checked', cf);
       if (pay && pay.value !== 'cod' && v('trx').length < 6) bad.push('trx');
-      if (!cart.length) { e.preventDefault(); toast('আপনার কার্ট খালি'); return; }
+      if (!cart.length) { e.preventDefault(); toast('Your cart is empty'); return; }
       if (bad.length) {
         e.preventDefault();
         bad.forEach(n => cf.elements[n]?.closest('.fld')?.classList.add('err'));
-        cf.elements[bad[0]]?.focus(); toast('লাল দাগ দেওয়া ঘরগুলো ঠিকমতো পূরণ করুন'); return;
+        cf.elements[bad[0]]?.focus(); toast('Please fill in the fields marked in red'); return;
       }
-      const b = $('[data-co-btn]', cf); b.disabled = true; b.textContent = 'অর্ডার হচ্ছে...';
+      const b = $('[data-co-btn]', cf); b.disabled = true; b.textContent = 'Placing order...';
     });
   }
   if (window.ORDER_DONE) {
