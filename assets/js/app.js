@@ -216,10 +216,10 @@
     if (RM || !ghost || !ghostOn) return;
     const r = ghost.getBoundingClientRect(); ghost.style.setProperty('--x', ((r.top - innerHeight) * 0.25).toFixed(1) + 'px');
   };
-  window.addEventListener('scroll', () => { if (!parQ) { parQ = true; requestAnimationFrame(par); } }, { passive: true }); par();
+  /* v2.1.4: parallax + progress bar removed for zero lag */
 
   // ---------- Category tiles: soft tilt following the cursor (PC) ----------
-  if (!RM && matchMedia('(hover:hover)').matches) $$('.cg').forEach(c => {
+  if (false) $$('.cg').forEach(c => {
     c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(700px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`; });
     c.addEventListener('mouseleave', () => c.style.transform = '');
   });

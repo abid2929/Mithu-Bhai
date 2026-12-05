@@ -909,3 +909,21 @@ body{font-weight:500}
 .rail[data-auto] .rail-in>*{scroll-snap-align:start}
 @media (min-width:1001px){.rail[data-auto] .rail-in{padding-left:max(28px,calc((100vw - var(--wrap))/2 + 28px));padding-right:max(28px,calc((100vw - var(--wrap))/2 + 28px))}}
 @media (max-width:1000px){.rail[data-auto] .rail-in{scroll-padding-inline:16px}}
+
+/* ===== v2.1.4 ZERO-LAG layer: nothing moves by itself, no blur, no heavy paint ===== */
+.hdr{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#f8f5f0;animation:none}
+.hdr.scrolled,.hdr.sc{box-shadow:0 1px 0 rgba(22,18,14,.08)}
+.btn-glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(14,11,9,.55)}
+.prog{display:none}
+.mq{overflow:hidden}
+.mq-t{animation:none!important;will-change:auto;display:flex;justify-content:center;flex-wrap:nowrap;width:100%;transform:none!important}
+.mq-t>[aria-hidden="true"],.mq-t>[aria-hidden="true"]+i{display:none}
+.mq-t>i:last-of-type{display:none}
+@media (max-width:1000px){.mq-t{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-left:16px;padding-right:16px}.mq-t::-webkit-scrollbar{display:none}.mq-t>span{white-space:nowrap}}
+.deals-ghost{display:none}
+.home-lazy{content-visibility:visible;contain-intrinsic-size:none}
+.flt-b::before,.flt-b::after,[class*="ring"]{animation:none!important}
+.rail,.js .rail:not(.vis){opacity:1!important;transform:none!important;transition:none}
+.pc-img img{transition:transform .6s ease;will-change:auto}
+.rail .rail-in{scroll-behavior:smooth}
+.rail-in{will-change:auto}
