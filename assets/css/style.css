@@ -1483,3 +1483,38 @@ html.noanim .hs-s.on .hs-fl{animation:none}
 .ft6 .ft-wm{margin-top:22px;margin-bottom:-1px}
 @media (max-width:700px){.g4x>.pc:last-child:nth-child(odd){display:none}}
 .hs-fl img{max-width:74%!important;max-height:80%!important}@media (max-width:1000px){.hs-fl img{max-width:80%!important;max-height:86%!important}}
+/* v4.6.2: SHORT hero like Life BD so the first product row is fully visible on the first screen */
+.hs{height:clamp(250px,17vw,330px)!important}
+.hs-art{height:92%;width:min(40vw,620px)}
+.hs-ring{width:min(92%,300px)}
+.hs-txt{transform:translateY(-58%)}
+.hs-k{margin-bottom:10px;font-size:11px}
+.hs-h{font-size:clamp(34px,3.5vw,64px)!important;line-height:.92;margin-bottom:10px}
+.hs-p{margin-bottom:16px;font-size:clamp(13px,1vw,15.5px)}
+.hs-pill{padding:9px 15px;font-size:11.5px}
+.hs-perks{bottom:18px}.hs-ui{bottom:14px}
+.hs-arw button{width:36px;height:36px}
+.hs-ghost{font-size:clamp(100px,13vw,230px)}
+.nb4{padding-top:clamp(22px,2.2vw,34px)!important}
+.nb4 .h4{margin-bottom:16px!important;font-size:clamp(24px,2.4vw,40px)!important}
+@media (min-width:1001px){.nb4 .rail-track>*{width:clamp(190px,12.6vw,235px)!important}.nb4 .pc-img{aspect-ratio:1/1!important}.nb4 .pc-b{padding-top:10px}}
+@media (max-width:1000px){
+  .hs{height:auto!important}
+  .hs-track{height:clamp(220px,62vw,280px)!important}
+  .hs-art{right:-2%!important;top:8%!important;width:52%!important;height:84%!important}
+  .hs-ring{width:88%}
+  .hs-fl img{max-width:96%!important;max-height:86%!important}
+  .hs-ghost{top:50%!important;font-size:30vw!important;right:-6%!important}
+  .hs-txt{top:50%!important;bottom:auto!important;transform:translateY(-56%)!important;right:auto!important;max-width:56%!important;left:16px!important}
+  .hs-k{font-size:9px;letter-spacing:.14em;margin-bottom:8px;gap:7px}.hs-k b{display:none}.hs-k i{display:none}
+  .hs-h{font-size:clamp(26px,8.2vw,40px)!important;margin-bottom:8px}
+  .hs-p{display:none}
+  .hs-row{gap:12px}
+  .hs-pill{padding:7px 11px;font-size:10px}
+  .hs-btn{font-size:11px;letter-spacing:.1em;padding:4px 0}
+  .hs-ui{position:absolute!important;left:16px;right:16px;bottom:10px!important;padding:0!important;border:0!important}
+  .hs-num{font-size:10.5px}
+  .hs-dots button{width:18px}
+  .hs-txt{padding-bottom:10px}
+}
+.hs-ring{width:auto!important;height:98%;max-width:96%}@media (max-width:1000px){.hs-ring{height:92%}}
