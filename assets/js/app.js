@@ -486,3 +486,11 @@
   r.addEventListener('click', function (e) { if (sw) { e.preventDefault(); sw = 0; } }, true);
   addEventListener('load', function () { setTimeout(function () { S.forEach(function (s) { var im = s.querySelector('img'); if (im) im.loading = 'eager'; }); }, 1500); });
 })();
+// v4.8: size guide dialog
+(function () {
+  const d = document.querySelector('[data-sg]'); if (!d) return;
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-open-sg]')) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+    else if (e.target.closest('[data-close-sg]') || e.target === d) d.close ? d.close() : d.removeAttribute('open');
+  });
+})();
