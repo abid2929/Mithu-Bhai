@@ -1482,3 +1482,4 @@ html.noanim .hs-s.on .hs-fl{animation:none}
 .ft6>*{order:1}.ft6>.ft-wm{order:2}.ft6>.ft-bot{order:3;position:relative;z-index:1}
 .ft6 .ft-wm{margin-top:22px;margin-bottom:-1px}
 @media (max-width:700px){.g4x>.pc:last-child:nth-child(odd){display:none}}
+.hs-fl img{max-width:74%!important;max-height:80%!important}@media (max-width:1000px){.hs-fl img{max-width:80%!important;max-height:86%!important}}
