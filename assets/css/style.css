@@ -1698,3 +1698,46 @@ html.noanim .hs-s.on .hs-fl{animation:none}
   .svc .svc-i small{display:inline!important;margin:0 0 0 8px!important;font-size:12.5px!important;color:#777}
 }
 @media (min-width:1001px){.hs-txt{transform:translateY(-54%)!important}}
+
+/* ===== v4.9: home polish (stylish hero, eyebrows, cleaner sections) ===== */
+/* hero: sale sticker, CTA, spotlight, one light sweep per slide */
+.hs-btn2{display:none!important}
+.hs-cta{display:inline-flex;align-items:center;gap:.7cqw;padding:.95cqw 1.9cqw;border-radius:999px;background:#fff;color:#0e0f13;font:700 max(10px,1cqw)/1 'Outfit',sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 14px 34px -14px rgba(0,0,0,.6);transition:background .3s,color .3s,transform .3s}
+.hs-cta svg{width:1.1cqw;height:1.1cqw;min-width:12px;min-height:12px;transition:transform .3s}
+.hs-s:hover .hs-cta{background:var(--lg2);transform:translateY(-1px)}.hs-s:hover .hs-cta svg{transform:translateX(4px)}
+.hs-art::before{content:"";position:absolute;left:10%;right:10%;top:8%;bottom:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(44,207,116,.28),rgba(44,207,116,.08) 55%,transparent 75%);z-index:0;opacity:0;transition:opacity 1.2s .2s}
+.hs-s.on .hs-art::before{opacity:1}
+.hs-stk{position:absolute;left:6%;top:9%;z-index:3;width:7.4cqw;height:7.4cqw;min-width:62px;min-height:62px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--lg2);color:#07110b;font-family:'Outfit',sans-serif;line-height:1;transform:rotate(-12deg) scale(.6);opacity:0;transition:transform .9s cubic-bezier(.2,1.4,.3,1) .5s,opacity .5s .5s;box-shadow:0 0 0 .35cqw rgba(44,207,116,.18),0 16px 30px -12px rgba(0,0,0,.6)}
+.hs-stk::after{content:"";position:absolute;inset:.45cqw;border-radius:50%;border:1px dashed rgba(7,17,11,.35)}
+.hs-stk small{font-size:max(8px,.72cqw);font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.hs-stk b{font-size:max(17px,2cqw);font-weight:800;letter-spacing:-.03em;margin:.2cqw 0}
+.hs-s.on .hs-stk{transform:rotate(-12deg) scale(1);opacity:1}
+.hs-s::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.06) 48%,rgba(255,255,255,.1) 50%,transparent 62%);transform:translateX(-110%)}
+.hs-s.on::after{animation:hsSw 2.4s .35s cubic-bezier(.3,.6,.2,1) forwards}
+@keyframes hsSw{to{transform:translateX(110%)}}
+.hs-h em{background:linear-gradient(90deg,#2ccf74,#7fe3a9);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.hs::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 90% at 75% 50%,rgba(28,107,69,.35),transparent 70%)}
+html.noanim .hs-s.on::after{animation:none}
+@media (prefers-reduced-motion:reduce){.hs-s.on::after{animation:none}}
+@media (max-width:1000px){
+  .hs-cta{padding:1.6cqw 3.2cqw;font-size:2.5cqw;gap:1.4cqw}.hs-cta svg{width:2.6cqw;height:2.6cqw;min-width:9px;min-height:9px}
+  .hs-stk{width:13.5cqw;height:13.5cqw;min-width:0;min-height:0;left:2%;top:6%;box-shadow:0 0 0 .7cqw rgba(44,207,116,.18),0 10px 20px -8px rgba(0,0,0,.6)}
+  .hs-stk::after{inset:.8cqw}
+  .hs-stk small{font-size:1.75cqw;letter-spacing:.1em}.hs-stk b{font-size:4cqw;margin:.4cqw 0}
+}
+/* section eyebrows */
+.k4{margin:0 0 10px;text-align:center;font:600 11.5px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--lg)}
+.k4::before,.k4::after{content:"";display:inline-block;width:26px;height:1px;background:currentColor;vertical-align:middle;margin:0 12px;opacity:.6}
+.k4-l{text-align:left;color:var(--lg2)}.k4-l::before{display:none}
+.dk4 .k4{color:var(--lg2)}
+@media (max-width:1000px){.k4{font-size:10px;letter-spacing:.22em;margin-bottom:8px}.k4::before,.k4::after{width:16px;margin:0 8px}}
+/* PC service strip: titles only on narrower screens */
+@media (min-width:1001px) and (max-width:1600px){.svc .svc-i small{display:none!important}.svc-i{padding:14px 30px!important}}
+/* phone: first row shows 2+ cards */
+@media (max-width:1000px){.nb4 .rail-track>*{width:44vw!important;flex:0 0 44vw!important}}
+/* phone: calmer exclusive section */
+@media (max-width:1000px){
+  .dk4 .dk-act .chip4,.dk4 .dk-info{display:none!important}
+  .dk4 .rail-dark .grid>*:nth-child(n+7){display:none!important}
+  .dk4 .dk-split{margin-top:18px}
+}
