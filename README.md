@@ -10,14 +10,15 @@
 
 </div>
 
-## ✨ Features
+## ✨ Features (v4.9)
 
-- Luxury ivory and espresso design with a cinematic brand video hero
-- Smooth auto-scrolling product rows, trending tabs and category tiles
-- A shop page with filters (category, price, size) and sorting
-- A page for every product, with a wishlist, cart and cash on delivery
-- WhatsApp ordering and order tracking
-- Bangla admin panel for products, orders and settings (not included in this demo)
+- Premium white + green design with a photo hero slideshow (sale sticker worked out from real prices, arrows, swipe)
+- Text menu for Sneakers, Chelsea, Boots, Loafers, Formal, Women and Sale; studio photos of every shoe
+- New & best sellers row, Shop by category, Shop by style tabs and an exclusive deals section
+- Product page with sizes, size guide, Order on WhatsApp; cart, coupons and cash on delivery checkout with steps
+- Order tracking page with a 4-step timeline
+- Bangla admin panel: products, hero slides, orders, customers, reports, coupons, Steadfast courier (one-click send + status sync), Pixel/GA4 and domain verify (not included in this demo)
+- **Admin Android app** (`app/admin-android`): the owner runs the shop from a phone; GitHub Actions builds the APK
 
 This repository is a **static demo** of the storefront, so cart and checkout are display only. The real site runs on PHP 8 + SQLite.
 
