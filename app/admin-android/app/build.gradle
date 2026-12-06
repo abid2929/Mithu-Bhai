@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.mithuvhai.admin'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.mithuvhai.admin'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    // Signed with the MV_KEYSTORE / MV_KEY_PASS GitHub secrets when they are set (same key every build). Without them: debug key.
+    def ks = System.getenv('MV_KEYSTORE_FILE')
+    def kp = System.getenv('MV_KEY_PASS')
+    signingConfigs {
+        upload {
+            if (ks && kp) { storeFile file(ks); storePassword kp; keyAlias 'mvadmin'; keyPassword kp }
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig (ks && kp ? signingConfigs.upload : signingConfigs.debug) }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

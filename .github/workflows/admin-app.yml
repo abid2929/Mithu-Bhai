@@ -1,0 +1,48 @@
+name: Admin Android app (APK)
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/admin-android/**', '.github/workflows/admin-app.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Build APK
+        working-directory: app/admin-android
+        env:
+          MV_KEYSTORE: ${{ secrets.MV_KEYSTORE }}
+          MV_KEY_PASS: ${{ secrets.MV_KEY_PASS }}
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          if [ -n "$MV_KEYSTORE" ] && [ -n "$MV_KEY_PASS" ]; then echo "$MV_KEYSTORE" | base64 -d > "$RUNNER_TEMP/upload.jks"; export MV_KEYSTORE_FILE="$RUNNER_TEMP/upload.jks"; fi
+          gradle --no-daemon assembleRelease
+      - name: Name the APK
+        run: |
+          V=$(grep -oP "versionName '\K[^']+" app/admin-android/app/build.gradle)
+          mkdir -p out
+          cp app/admin-android/app/build/outputs/apk/release/app-release.apk "out/mithu-vhai-admin-v$V.apk"
+          echo "V=$V" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mithu-vhai-admin-apk
+          path: out/*
+      - name: Publish as a release (download link for the phone)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="admin-app-v${V}-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" out/* --title "Mithu Vhai Admin app v${V} (build ${GITHUB_RUN_NUMBER})" --notes "Android app for the Mithu Vhai admin panel. Download the .apk on the phone and install." --latest
