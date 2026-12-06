@@ -24,4 +24,4 @@ This repository is a **static demo** of the storefront, so cart and checkout are
 
 ---
 
-<p align="center"><sub>Designed &amp; developed by<br><b>Abid Islam · Boostnix Media</b></sub></p>
+<p align="center"><sub>Designed &amp; developed by<br><b>Abid Islam</b></sub></p>
