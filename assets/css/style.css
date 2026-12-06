@@ -1774,3 +1774,16 @@ html.noanim .hs-s.on::after{animation:none}
 }
 @media (max-width:1000px){.hs-h{font-size:7.8cqw!important}.hs-art{right:10cqw!important;width:40cqw!important}.hs-stk{top:2%!important;left:auto!important;right:-6%!important;width:13cqw!important;height:13cqw!important;min-width:0!important;min-height:0!important}.hs-stk b{font-size:3.6cqw!important}.hs-stk small{font-size:1.7cqw!important}}
 @media (max-width:1000px){.hs-h{font-size:7.3cqw!important}.hs-art{right:8cqw!important;width:38cqw!important}}
+/* ===== v4.9.2: one even content width like Sanvi (small equal space both sides on PC) ===== */
+@media (min-width:1001px){
+  :root{--W:min(1640px,94vw)}
+  .wrap{max-width:var(--W)!important;padding-left:0!important;padding-right:0!important}
+  .cat4 .wrap{max-width:var(--W)!important}
+  .wrap .grid,.wrap .cg4,.wrap .tabs{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;max-width:none!important}
+  .hs{width:var(--W)!important;max-width:none!important;margin:18px auto 6px!important}
+  .hs-txt{left:7cqw!important}
+  .nb4 .rail{width:var(--W);margin:0 auto;overflow:hidden;border-radius:16px}
+  .nb4 .rail-in{padding-left:0!important;padding-right:0!important;scroll-padding-inline:0!important}
+  .rail[data-rail] .rail-in{padding-left:max(3vw,calc((100vw - var(--W))/2))!important;padding-right:max(3vw,calc((100vw - var(--W))/2))!important;scroll-padding-inline:max(3vw,calc((100vw - var(--W))/2))!important}
+}
+@media (min-width:1001px){.sty4 .grid,.dk4 .grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
