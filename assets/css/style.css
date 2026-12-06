@@ -1524,3 +1524,25 @@ html.noanim .hs-s.on .hs-fl{animation:none}
 }
 @media (min-width:1001px){.hs-txt{transform:translateY(-61%)!important}}
 @media (min-width:1001px) and (max-width:1500px){.hs-p{display:none!important}.hs-txt{transform:translateY(-58%)!important}}
+/* v4.6.4: payment logos (white tiles, same size) */
+.payl{display:flex;flex-wrap:wrap;gap:8px}
+.payl .pl{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:76px;height:44px;padding:6px 9px;background:#fff;border-radius:9px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 6px 16px rgba(0,0,0,.12);transition:transform .2s}
+.payl .pl:hover{transform:translateY(-2px)}
+.payl .pl img{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
+.payl .pl-visa img{max-height:62%}.payl .pl-amex{padding:5px}.payl .pl-amex img{max-height:100%}
+.payl .pl-cod{width:auto;padding:6px 12px;color:#1c6b45}
+.payl .pl-cod svg{flex:none}
+.payl .pl-cod b{font-family:var(--mono);font-size:9.5px;line-height:1.15;letter-spacing:.02em;color:#0e0f13;text-transform:uppercase}
+@media (max-width:700px){.payl .pl{width:64px;height:38px}.payl .pl-cod{width:auto}}
+/* v4.6.4: luxury wordmark: thin double-ring MV crest + Cinzel wide-tracked name + fine tagline */
+.wm7{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px;color:#0e0f13}
+.wm7 .wm-cr{flex:none;display:block;color:#0e0f13}
+.wm7 .wm-tx{display:flex;flex-direction:column;align-items:center;line-height:1}
+.wm7 b{font-family:'Cinzel',Georgia,serif!important;font-weight:700!important;font-size:21px!important;letter-spacing:.2em!important;padding-left:.2em!important;color:#0e0f13!important;-webkit-text-fill-color:#0e0f13!important;background:none!important;text-transform:uppercase;white-space:nowrap}
+.wm7 small{display:flex!important;align-items:center;gap:7px;margin-top:6px!important;font-family:'Outfit',sans-serif!important;font-size:8px!important;font-weight:600!important;letter-spacing:.42em!important;padding-left:.42em;text-transform:uppercase;color:#1c6b45!important;white-space:nowrap}
+.wm7 small i{display:block;width:14px;height:1px;background:currentColor;opacity:.7}
+.ft .wm7,.ft .wm7 .wm-cr{color:#fff}.ft .wm7 b{color:#fff!important;-webkit-text-fill-color:#fff!important}.ft .wm7 small{color:var(--lg3)!important}
+.logo.sm .wm7 b{font-size:17px!important}.logo.sm .wm7 .wm-cr{width:34px;height:34px}
+@media (max-width:1000px){.wm7{gap:9px}.wm7 .wm-cr{width:32px;height:32px}.wm7 b{font-size:16px!important;letter-spacing:.16em!important}.wm7 small{font-size:6.5px!important;letter-spacing:.36em!important;margin-top:5px!important;gap:5px}.wm7 small i{width:9px}}
+@media (max-width:360px){.wm7 b{font-size:14px!important}}
+.hdr .logo .wm7 b,.logo .wm7 b,.dr-h .wm7 b{color:#0e0f13!important;-webkit-text-fill-color:#0e0f13!important;letter-spacing:.2em!important}.ft .logo .wm7 b,.ft .wm7 b{color:#fff!important;-webkit-text-fill-color:#fff!important}@media (max-width:1000px){.hdr .logo .wm7 b,.logo .wm7 b{letter-spacing:.16em!important}}
