@@ -1669,3 +1669,32 @@ html.noanim .hs-s.on .hs-fl{animation:none}
 .btn-wa+.pi-perks{margin-top:16px!important}
 .co-f h2{margin-bottom:18px!important}
 .trk4 .trk-r{background:none!important;padding:24px 0 0!important;border-radius:0!important}
+/* ===== v4.8.1: phone hero as a premium inset card; no service strip on phone ===== */
+@media (max-width:1000px){
+  .svc{display:none!important}
+  .hs{margin:12px 14px 4px!important;border-radius:18px!important;overflow:hidden;box-shadow:0 18px 36px -22px rgba(8,40,25,.55);aspect-ratio:1920/700!important}
+  .hs::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);pointer-events:none;z-index:5}
+  .hs-txt{left:6cqw!important;max-width:52cqw!important;transform:translateY(-54%)!important}
+  .hs-k{font-size:2.5cqw!important;letter-spacing:.16em!important;margin-bottom:1.8cqw!important;opacity:.95}
+  .hs-h{font-size:7.4cqw!important;line-height:.95!important;margin-bottom:3cqw!important;letter-spacing:-.02em}
+  .hs-btn{display:none!important}
+  .hs-pill{font-size:2.5cqw!important;padding:1.5cqw 3cqw!important;letter-spacing:.1em;border-radius:99px}
+  .hs-pill::after{content:"→";margin-left:1.6cqw;font-family:'Outfit',sans-serif}
+  .hs-art{right:1cqw!important;width:46cqw!important;height:100%!important}
+  .hs-ring{height:84%!important;opacity:.7}
+  .hs-ghost{font-size:20cqw!important;opacity:.45}
+  .hs-ui{left:6cqw!important;right:auto!important;bottom:3.6cqw!important}
+  .hs-dots{gap:1.2cqw}.hs-dots button{width:5cqw!important;height:2.4cqw}
+}
+@media (max-width:1000px){.hs-ui{left:auto!important;right:5cqw!important;bottom:3cqw!important}.hs-dots button{width:3.6cqw!important}.hs-txt{transform:translateY(-50%)!important}}
+@media (min-width:1001px){
+  .svc{border-bottom:1px solid #efefef}
+  .svc-g{display:flex!important;justify-content:center;gap:0}
+  .svc-i{padding:15px 34px!important;gap:10px;border-right:1px solid #efefef}
+  .svc-i:first-child{padding-left:34px!important}
+  .svc-ic{flex:0 0 auto!important;width:auto!important;height:auto!important;background:none!important;color:var(--lg)!important}
+  .svc-ic svg{width:18px;height:18px}
+  .svc .svc-i b{display:inline!important;font-size:11.5px!important;letter-spacing:.14em!important}
+  .svc .svc-i small{display:inline!important;margin:0 0 0 8px!important;font-size:12.5px!important;color:#777}
+}
+@media (min-width:1001px){.hs-txt{transform:translateY(-54%)!important}}
