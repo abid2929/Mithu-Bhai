@@ -428,3 +428,37 @@
   renderCart();
   fixBn();
 })();
+
+/* v4.6 hero slideshow: progress bar animation drives the timer, so pause/resume stays in sync */
+(function () {
+  var r = document.querySelector('[data-hs]'); if (!r) return;
+  var S = [].slice.call(r.querySelectorAll('.hs-s')), D = [].slice.call(r.querySelectorAll('.hs-dots button')), N = r.querySelector('[data-hs-n]'), n = S.length, i = 0;
+  if (n < 2) return;
+  function go(k) {
+    k = (k + n) % n; if (k === i) return;
+    var a = S[i], b = S[k]; a.classList.remove('on'); a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1;
+    b.classList.add('on'); b.removeAttribute('aria-hidden'); b.removeAttribute('tabindex');
+    D.forEach(function (d, j) { d.classList.toggle('on', j === k); });
+    i = k; if (N) N.textContent = (k < 9 ? '0' : '') + (k + 1);
+    var im = S[(k + 1) % n].querySelector('img'); if (im) im.loading = 'eager';
+  }
+  D.forEach(function (d, j) {
+    d.addEventListener('click', function () { go(j); });
+    d.querySelector('i').addEventListener('animationend', function () { if (d.classList.contains('on')) go(i + 1); });
+  });
+  var pv = r.querySelector('[data-hs-prev]'), nx = r.querySelector('[data-hs-next]');
+  if (pv) pv.addEventListener('click', function () { go(i - 1); });
+  if (nx) nx.addEventListener('click', function () { go(i + 1); });
+  var hov = 0, off = 0; function pz() { r.classList.toggle('pz', !!(hov || off)); }
+  r.addEventListener('mouseenter', function () { hov = 1; pz(); }); r.addEventListener('mouseleave', function () { hov = 0; pz(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { off = e[0].isIntersecting ? 0 : 1; pz(); }).observe(r);
+  var x0 = null, y0 = 0, sw = 0;
+  r.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; sw = 0; hov = 1; pz(); }, { passive: true });
+  r.addEventListener('touchend', function (e) {
+    hov = 0; pz(); if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { sw = 1; go(i + (dx < 0 ? 1 : -1)); }
+  }, { passive: true });
+  r.addEventListener('click', function (e) { if (sw) { e.preventDefault(); sw = 0; } }, true);
+  addEventListener('load', function () { setTimeout(function () { S.forEach(function (s) { var im = s.querySelector('img'); if (im) im.loading = 'eager'; }); }, 1500); });
+})();
