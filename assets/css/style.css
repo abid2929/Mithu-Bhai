@@ -1546,3 +1546,45 @@ html.noanim .hs-s.on .hs-fl{animation:none}
 @media (max-width:1000px){.wm7{gap:9px}.wm7 .wm-cr{width:32px;height:32px}.wm7 b{font-size:16px!important;letter-spacing:.16em!important}.wm7 small{font-size:6.5px!important;letter-spacing:.36em!important;margin-top:5px!important;gap:5px}.wm7 small i{width:9px}}
 @media (max-width:360px){.wm7 b{font-size:14px!important}}
 .hdr .logo .wm7 b,.logo .wm7 b,.dr-h .wm7 b{color:#0e0f13!important;-webkit-text-fill-color:#0e0f13!important;letter-spacing:.2em!important}.ft .logo .wm7 b,.ft .wm7 b{color:#fff!important;-webkit-text-fill-color:#fff!important}@media (max-width:1000px){.hdr .logo .wm7 b,.logo .wm7 b{letter-spacing:.16em!important}}
+
+/* ===== v4.7: premium polish (text nav, one button system, hover states, coupon) ===== */
+.hdr .nav{display:flex;align-items:center;gap:2px!important;margin:0 auto!important}
+.hdr .nav a{position:relative;display:inline-flex!important;align-items:center;height:40px;padding:0 15px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-family:'Outfit',sans-serif;font-size:13px!important;font-weight:600!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#1a1a1a!important;transition:color .2s}
+.hdr .nav a::after{content:"";display:block!important;position:absolute;left:15px;right:15px;bottom:6px;height:1.5px;background:var(--lg);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.hdr .nav a:hover,.hdr .nav a.on{color:var(--lg)!important;border:0!important}
+.hdr .nav a:hover::after,.hdr .nav a.on::after{transform:scaleX(1);transform-origin:left}
+.hdr .nav a.nv-sale{color:#c0392b!important}.hdr .nav a.nv-sale::after{background:#c0392b}
+@media (min-width:1001px) and (max-width:1440px){.hdr .nav a{padding:0 10px!important;font-size:12px!important;letter-spacing:.11em!important}.hdr .nav a::after{left:10px;right:10px}}
+@media (min-width:1001px) and (max-width:1240px){.hdr .nav{display:flex!important}.hdr .nav a{padding:0 7px!important;font-size:11px!important;letter-spacing:.08em!important}.hdr .nav a::after{left:7px;right:7px}}
+/* one button system */
+.btn{border-radius:10px!important;font-family:'Outfit',sans-serif!important;font-weight:600!important;letter-spacing:.09em!important;text-transform:uppercase!important;font-size:13px!important;transition:background .25s,color .25s,border-color .25s,transform .25s,box-shadow .25s!important}
+.btn-acc,.btn-dark,.btn.btn-acc{background:#111!important;border-color:#111!important;color:#fff!important}
+.btn-acc:hover,.btn-dark:hover{background:var(--lg)!important;border-color:var(--lg)!important;transform:translateY(-1px);box-shadow:0 10px 22px -12px rgba(28,107,69,.7)}
+.btn-line{background:#fff!important;color:#111!important;border:1px solid #d6d6d6!important}
+.btn-line:hover{border-color:#111!important;background:#111!important;color:#fff!important}
+.btn:active{transform:translateY(0)!important}
+.pill4{border-radius:10px!important;font-family:'Outfit',sans-serif!important;font-size:12px!important;font-weight:600!important;letter-spacing:.12em!important;padding:12px 22px!important;transition:background .25s,color .25s,border-color .25s,transform .25s!important}
+.pill4:hover{transform:translateY(-1px)}
+.dk-more .pill4{padding:15px 34px!important;border-color:#fff!important}
+.dk-more .pill4:hover{background:#fff!important;color:#111!important}
+/* product cards: calm lift + slow photo zoom (PC only) */
+@media (hover:hover) and (min-width:1001px){
+  .pc{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s!important}
+  .pc:hover{transform:translateY(-4px)!important;box-shadow:0 22px 40px -26px rgba(0,0,0,.35)!important}
+  .pc-img img{transition:transform .9s cubic-bezier(.2,.7,.2,1)!important}
+  .pc:hover .pc-img img{transform:scale(1.05)!important}
+  .pc-n a{transition:color .2s}.pc:hover .pc-n a{color:var(--lg)}
+  .cg4 .cc{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+  .cg4 .cc:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(0,0,0,.35)}
+  .cg4 .cc img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}.cg4 .cc:hover img{transform:scale(1.05)}
+  .cg4 .cc-go{transition:background .25s,color .25s}.cg4 .cc:hover .cc-go{background:var(--lg);color:#fff}
+}
+/* coupon box in checkout */
+.cpn{margin:14px 0 6px;padding:14px 0;border-top:1px solid #ececec;border-bottom:1px solid #ececec}
+.cpn-f{display:flex;gap:8px}
+.cpn-f input{flex:1;min-width:0;height:46px;padding:0 14px;border:1px solid #d6d6d6;border-radius:10px;font:600 14px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;background:#fff}
+.cpn-f input:focus{outline:0;border-color:var(--lg);box-shadow:0 0 0 3px rgba(28,107,69,.12)}
+.cpn-f .btn{height:46px;min-height:46px;padding:0 18px}
+.cpn-m{margin:8px 0 0;font-size:13px;font-weight:500}.cpn-m.ok{color:var(--lg)}.cpn-m.bad{color:#c0392b}
+.sum-off b{color:var(--lg)}.sum-off small{font-family:var(--mono,monospace);font-size:11.5px;color:#666}
+.trk-c{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}

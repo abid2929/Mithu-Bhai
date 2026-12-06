@@ -359,19 +359,43 @@
     const area = $('input[name=area]:checked', f);
     const sub = total(), free = cart.some(x => x.free) || (D.free > 0 && sub >= D.free);
     const del = !cart.length ? 0 : free ? 0 : (area && area.value === 'outside' ? D.out : D.in);
+    // coupon: recalculated from the saved rule so changing the cart keeps it right (server checks again)
+    let off = 0; const cp = window.CPN;
+    if (cp && cart.length) {
+      if (sub < cp.min) { window.CPN = null; cpnMsg('Coupon removed: minimum order is ' + tk(cp.min) + '.', false); }
+      else { off = cp.type === 'pct' ? Math.floor(sub * Math.min(90, cp.value) / 100) : cp.value; if (cp.type === 'pct' && cp.max > 0) off = Math.min(off, cp.max); off = Math.min(off, sub); }
+    }
+    const offr = $('[data-co-offr]');
+    if (offr) { offr.hidden = !off; $('[data-co-off]').textContent = '−' + tk(off); $('[data-co-cc]').textContent = window.CPN ? '(' + window.CPN.code + ')' : ''; }
     $('[data-co-sub]').textContent = tk(sub);
     $('[data-co-del]').textContent = (free || del === 0) && cart.length ? 'Free' : tk(del);
-    $('[data-co-total]').textContent = tk(sub + del);
+    $('[data-co-total]').textContent = tk(sub - off + del);
     $('[data-items]', f).value = JSON.stringify(cart.map(x => ({ id: x.id, qty: x.qty, size: x.size })));
     const pay = $('input[name=pay]:checked', f); const trx = $('[data-trx]', f);
     if (trx) trx.hidden = !pay || pay.value === 'cod';
   }
+  function cpnMsg(m, ok) { const el = $('[data-cpn-m]'); if (!el) return; el.textContent = m; el.hidden = !m; el.className = 'cpn-m ' + (ok ? 'ok' : 'bad'); }
+  function applyCoupon(silent) {
+    const inp = $('[data-cpn-in]'); if (!inp) return;
+    const code = inp.value.trim().toUpperCase(); inp.value = code;
+    if (!code) { window.CPN = null; cpnMsg('', true); renderCheckout(); return; }
+    const btn = $('[data-cpn-btn]'); btn.disabled = true;
+    fetch(C.base + 'api/coupon?code=' + encodeURIComponent(code) + '&sub=' + total()).then(r => r.json()).then(d => {
+      btn.disabled = false;
+      if (d.ok) { window.CPN = d; cpnMsg(d.msg, true); } else { window.CPN = null; if (!silent) cpnMsg(d.msg, false); }
+      renderCheckout();
+    }).catch(() => { btn.disabled = false; cpnMsg('Could not check the coupon. Please try again.', false); });
+  }
   const cf = $('[data-checkout]');
   if (cf) {
+    const cb = $('[data-cpn-btn]', cf), ci = $('[data-cpn-in]', cf);
+    if (cb) cb.addEventListener('click', () => applyCoupon(false));
+    if (ci) { ci.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyCoupon(false); } }); if (ci.value) applyCoupon(true); }
     cf.addEventListener('change', renderCheckout);
     let fired = false;
     cf.addEventListener('focusin', () => { if (!fired && cart.length) { fired = true; fbq('track', 'InitiateCheckout', { value: total(), currency: 'BDT', num_items: count() }); } });
     cf.addEventListener('submit', e => {
+      if (ci && ci.value.trim() && (!window.CPN || window.CPN.code !== ci.value.trim().toUpperCase())) { e.preventDefault(); applyCoupon(false); toast('Coupon checked. Please tap Confirm order again.'); return; }
       $$('.fld.err', cf).forEach(x => x.classList.remove('err'));
       const bad = [];
       const v = n => (cf.elements[n]?.value || '').trim();

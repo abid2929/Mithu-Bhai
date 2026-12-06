@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>(function(){var V="4.6.4";try{fetch("/Mithu-Bhai/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&location.search.indexOf("v="+t)<0){location.replace(location.pathname+"?v="+t+location.hash)}}).catch(function(){})}catch(e){}})();</script>
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>(function(){var V="4.7.0";try{fetch("/Mithu-Bhai/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&location.search.indexOf("v="+t)<0){location.replace(location.pathname+"?v="+t+location.hash)}}).catch(function(){})}catch(e){}})();</script>
 <script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Terms &amp; Conditions | MITHU VHAI</title>
@@ -16,9 +16,8 @@
 <meta property="og:description" content="MITHU VHAI: premium Chelsea boots, sneakers, boots, loafers, formal shoes, half shoes and women&#039;s shoes in Dhaka. Cash on delivery all over Bangladesh.">
 <meta property="og:image" content="./assets/video/hero-poster.webp"><link rel="preload" href="../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=4.6.4">
-<script>(function(){var f=window.fetch;window.fetch=function(u,o){if(String(u).indexOf("api/subscribe")>-1)return Promise.resolve(new Response(JSON.stringify({ok:true,msg:"Thank you! You are on the list."}),{headers:{"Content-Type":"application/json"}}));return f.apply(this,arguments)}})()</script>
-</head>
+<link rel="stylesheet" href="../assets/css/style.css?v=4.7.0">
+<script>(function(){var f=window.fetch;window.fetch=function(u,o){var s=String(u);if(s.indexOf("api/subscribe")>-1)return Promise.resolve(new Response(JSON.stringify({ok:true,msg:"Thank you! You are on the list."}),{headers:{"Content-Type":"application/json"}}));if(s.indexOf("api/coupon")>-1){var c=(s.match(/code=([^&]*)/)||[])[1]||"",sub=+((s.match(/sub=(\d+)/)||[])[1]||0);var ok=decodeURIComponent(c).toUpperCase()==="WELCOME200"&&sub>=3000;return Promise.resolve(new Response(JSON.stringify(ok?{ok:true,code:"WELCOME200",off:200,type:"flat",value:200,min:3000,max:0,msg:"Coupon applied. You save ৳200."}:{ok:false,msg:"This coupon code is not valid."}),{headers:{"Content-Type":"application/json"}}))}return f.apply(this,arguments)}})()</script></head>
 <body>
 <a class="skip" href="terms.html#main">Skip to content</a>
 <div class="prog" id="prog" aria-hidden="true"></div>
@@ -28,10 +27,14 @@
       <button class="ib burger" data-open="drawer" aria-label="Open menu"><span></span><span></span><span></span></button>
       <a class="logo" href="../index.html" aria-label="MITHU VHAI home"><span class="wm wm7"><svg class="wm-cr" viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="22" cy="22" r="17.6" fill="none" stroke="#1c6b45" stroke-width=".8"/><text x="22" y="26.6" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="13" letter-spacing=".6" fill="currentColor">MV</text></svg><span class="wm-tx"><b>MITHU VHAI</b><small><i></i>Premium footwear<i></i></small></span></span></a>    </div>
     <nav class="nav only-d" aria-label="Main menu">
-            <a href="../shop@dept=chelsea-boots.html" class=""><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Boots</a>
-            <a href="../shop@dept=sneakers.html" class=""><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13h6l-1 8 8-10h-6z"/></svg>Sneakers</a>
-            <a href="../shop@dept=formal-shoes.html" class=""><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg>Formal</a>
-          </nav>
+            <a href="../shop@dept=sneakers.html" class="">Sneakers</a>
+            <a href="../shop@dept=chelsea-boots.html" class="">Chelsea</a>
+            <a href="../shop@dept=boots.html" class="">Boots</a>
+            <a href="../shop@dept=loafers.html" class="">Loafers</a>
+            <a href="../shop@dept=formal-shoes.html" class="">Formal</a>
+            <a href="../shop@dept=woman-collection.html" class="">Women</a>
+            <a href="../shop@sale=1.html" class="nv-sale">Sale</a>
+    </nav>
     <div class="hdr-ic">
       <button class="ib" data-open="sbox" aria-label="Search"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <a class="ib only-d" href="./wishlist" aria-label="Wishlist"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3.1 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.5 0 5.4 3.7 3.8 6.9C19 15.6 12 20 12 20z"/></svg><i class="cnt" data-wl-count hidden>0</i></a>
@@ -45,7 +48,7 @@
         <a href="../shop@dept=loafers.html" class=""><img src="../assets/img/ja/sq-040-s.webp" alt="" width="26" height="26" loading="lazy">Loafers</a>
         <a href="../shop@dept=formal-shoes.html" class=""><img src="../assets/img/ja/sq-054-s.webp" alt="" width="26" height="26" loading="lazy">Formal Shoes</a>
         <a href="../shop@dept=half-shoe.html" class=""><img src="../assets/img/ja/sq-094-s.webp" alt="" width="26" height="26" loading="lazy">Half Shoe</a>
-        <a href="../shop@dept=woman-collection.html" class=""><img src="../assets/img/ja/sq-102-s.webp" alt="" width="26" height="26" loading="lazy">Woman Collection</a>
+        <a href="../shop@dept=woman-collection.html" class=""><img src="../assets/img/ja/sq-102-s.webp" alt="" width="26" height="26" loading="lazy">Women&#039;s Collection</a>
       </nav>
 </header>
 
@@ -70,7 +73,7 @@
         <a href="../shop@dept=loafers.html" style="--i:4"><img src="../assets/img/ja/sq-040-s.webp" alt="" loading="lazy" width="44" height="44"><span>Loafers</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
         <a href="../shop@dept=formal-shoes.html" style="--i:5"><img src="../assets/img/ja/sq-054-s.webp" alt="" loading="lazy" width="44" height="44"><span>Formal Shoes</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
         <a href="../shop@dept=half-shoe.html" style="--i:6"><img src="../assets/img/ja/sq-094-s.webp" alt="" loading="lazy" width="44" height="44"><span>Half Shoe</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-        <a href="../shop@dept=woman-collection.html" style="--i:7"><img src="../assets/img/ja/sq-102-s.webp" alt="" loading="lazy" width="44" height="44"><span>Woman Collection</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a href="../shop@dept=woman-collection.html" style="--i:7"><img src="../assets/img/ja/sq-102-s.webp" alt="" loading="lazy" width="44" height="44"><span>Women&#039;s Collection</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
         <a href="./shop?sort=new" style="--i:8">New arrivals</a>
     <a href="../shop@sale=1.html" style="--i:9" class="sale-l">Deals</a>
     <a href="./wishlist" style="--i:10">Wishlist</a>
@@ -143,7 +146,7 @@
     <div>
       <h3>Shop</h3>
       <ul>
-        <li><a href="../shop@dept=chelsea-boots.html">Chelsea Boots</a></li><li><a href="../shop@dept=sneakers.html">Sneakers</a></li><li><a href="../shop@dept=boots.html">Boots</a></li><li><a href="../shop@dept=loafers.html">Loafers</a></li><li><a href="../shop@dept=formal-shoes.html">Formal Shoes</a></li><li><a href="../shop@dept=half-shoe.html">Half Shoe</a></li><li><a href="../shop@dept=woman-collection.html">Woman Collection</a></li>      </ul>
+        <li><a href="../shop@dept=chelsea-boots.html">Chelsea Boots</a></li><li><a href="../shop@dept=sneakers.html">Sneakers</a></li><li><a href="../shop@dept=boots.html">Boots</a></li><li><a href="../shop@dept=loafers.html">Loafers</a></li><li><a href="../shop@dept=formal-shoes.html">Formal Shoes</a></li><li><a href="../shop@dept=half-shoe.html">Half Shoe</a></li><li><a href="../shop@dept=woman-collection.html">Women&#039;s Collection</a></li>      </ul>
     </div>
     <div>
       <h3>Company info</h3>
@@ -177,7 +180,7 @@
 <div class="flt">
     <a class="flt-b flt-wa" href="https://wa.me/8801934878002" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.4 19z"/><path d="M9.2 8.6c.3 2.6 3 5.4 5.9 6l1.2-1.4-1.9-1-1 .9c-1-.4-2.1-1.5-2.5-2.5l.9-1-1-1.9z"/></svg></a></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>window.SHOP={"base":"/","free":0,"pixel":false,"csrf":"0d9a03b39ba58198fef61748f49f4e51"};</script>
-<script src="../assets/js/app.js?v=4.6.4" defer></script>
+<script>window.SHOP={"base":"/","free":0,"pixel":false,"csrf":"f70cfc2a0b4a6d938a692883e5a491c6"};</script>
+<script src="../assets/js/app.js?v=4.7.0" defer></script>
 </body>
 </html>
