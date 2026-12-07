@@ -1787,3 +1787,41 @@ html.noanim .hs-s.on::after{animation:none}
   .rail[data-rail] .rail-in{padding-left:max(3vw,calc((100vw - var(--W))/2))!important;padding-right:max(3vw,calc((100vw - var(--W))/2))!important;scroll-padding-inline:max(3vw,calc((100vw - var(--W))/2))!important}
 }
 @media (min-width:1001px){.sty4 .grid,.dk4 .grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+/* ===== v5.0: final finish (Bata / Apex / Lukaz feel) ===== */
+/* active category pill + filter link were white on white */
+.pills a.on{background:#0e0f13!important;color:#fff!important;border-color:#0e0f13!important}
+.fg-cats a.on{background:#0e0f13!important;color:#fff!important}
+/* page head band for inner pages */
+.lh5{background:#f6f5f2;border-bottom:1px solid #eeece7;padding:26px 0 24px!important;margin-bottom:28px}
+.lh5 h1{margin:6px 0 0!important;font:800 clamp(26px,3.2vw,40px)/1.05 'Outfit',sans-serif!important;text-transform:uppercase;letter-spacing:-.01em}
+.lh5 .bc b{color:#0e0f13;font-weight:500}
+.cartp,.wlp,.txt,.trk4{min-height:46vh}
+@media (min-width:1001px){.cartp,.wlp,.txt{padding-bottom:70px}}
+.txt.narrow{max-width:min(980px,94vw)!important}
+.txt-b{font-size:16px;line-height:1.75;color:#3a3a3a;max-width:760px}
+.txt-about .txt-b{font-size:18px;color:#1d1d1f}
+.ab-g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0 18px}
+.ab-c{border:1px solid #ececec;border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.ab-c svg{color:var(--lg)}
+.ab-c b{font:700 15px 'Outfit',sans-serif}
+.ab-c span{font-size:13.5px;color:#666;line-height:1.55}
+.ab-v{display:flex;align-items:center;gap:14px;background:#0e0f13;color:#fff;border-radius:16px;padding:20px 22px}
+.ab-v svg{color:#2ccf74;flex:0 0 auto}
+.ab-v div{flex:1;display:flex;flex-direction:column;gap:3px}.ab-v b{font:700 15px 'Outfit',sans-serif}.ab-v span{font-size:13.5px;color:#c9c9c9}
+.ab-v .btn{background:#fff!important;color:#0e0f13!important;border-color:#fff!important}
+@media (max-width:700px){.ab-g{grid-template-columns:1fr}.ab-v{flex-wrap:wrap}.ab-v .btn{width:100%}.lh5{padding:18px 0 16px!important;margin-bottom:18px}}
+/* phone bottom tab bar (app-like, Apex / Bata style) */
+.tbar{display:none}
+@media (max-width:1000px){
+  .tbar{position:fixed;left:0;right:0;bottom:0;z-index:44;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid #ececec;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -10px 26px -18px rgba(0,0,0,.25)}
+  .tbar a,.tbar button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;background:none;border:0;color:#7a7a7a;font:500 10.5px/1 'Outfit',sans-serif;letter-spacing:.02em;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tbar svg{width:22px;height:22px}
+  .tbar .on{color:#0e0f13}
+  .tbar .on::before{content:"";position:absolute;top:-7px;left:50%;width:22px;height:3px;border-radius:0 0 3px 3px;background:var(--lg2,#2ccf74);transform:translateX(-50%)}
+  .tbar .cnt{position:absolute;top:0;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:var(--lg,#1c6b45);color:#fff;font:700 9.5px/16px 'Outfit',sans-serif;font-style:normal;text-align:center}
+  body:has(.tbar){padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+  body:has(.tbar) .flt{bottom:82px!important}
+  body:has(.tbar) .toast{bottom:84px}
+}
+@media (max-width:1000px){.tbar.only-m{display:grid!important}}
+@media (max-width:1000px){body:has(.co) .flt{display:none!important}}
