@@ -109,13 +109,16 @@ public class MainActivity extends Activity {
         s.setBuiltInZoomControls(false);
         s.setAllowFileAccess(true);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        s.setUserAgentString(s.getUserAgentString() + " MithuVhaiAdmin/1.0");
+        s.setUserAgentString(s.getUserAgentString() + " MithuVhaiAdmin/1.1");
         CookieManager cm = CookieManager.getInstance();
         cm.setAcceptCookie(true);                 // stays logged in like the browser
         cm.setAcceptThirdPartyCookies(web, false);
 
         // invoice print: the page's Print button opens Android's print / Save as PDF
         web.addJavascriptInterface(new Object() {
+            @JavascriptInterface public void setFeed(String url) {
+                if (url != null && url.startsWith("https://")) FeedWorker.setFeed(getApplicationContext(), url);
+            }
             @JavascriptInterface public void print() {
                 runOnUiThread(() -> {
                     PrintManager pm = (PrintManager) getSystemService(PRINT_SERVICE);
@@ -179,8 +182,15 @@ public class MainActivity extends Activity {
             }
         });
 
-        if (saved != null) web.restoreState(saved);
+        String open = getIntent().getStringExtra("open");
+        if (open != null && open.startsWith("https://")) web.loadUrl(open);
+        else if (saved != null) web.restoreState(saved);
         else web.loadUrl(home);
+        // new-order notifications (Android 13+ asks once)
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 9);
+        FeedWorker.channel(this);
+        if (!getSharedPreferences(FeedWorker.PREFS, MODE_PRIVATE).getString(FeedWorker.K_FEED, "").isEmpty()) FeedWorker.schedule(this);
     }
 
     @Override
@@ -233,6 +243,12 @@ public class MainActivity extends Activity {
         offlineShown = true;
         reveal();
         web.loadUrl("file:///android_asset/offline.html#" + (online() ? "site:" : "") + Uri.encode(failed));
+    }
+
+    @Override protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        String open = i.getStringExtra("open");
+        if (open != null && open.startsWith("https://")) web.loadUrl(open);
     }
 
     @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }
