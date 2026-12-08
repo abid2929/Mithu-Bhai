@@ -289,7 +289,8 @@
     if (!ss) { location.href = C.base + 'p/' + p.slug + '#size'; return; }
     ssP = p; ssSize = '';
     $('[data-ss-img]', ss).src = p.img; $('[data-ss-name]', ss).textContent = p.name; $('[data-ss-price]', ss).textContent = tk(p.price);
-    $('[data-ss-sizes]', ss).innerHTML = sizes.map(z => `<button type="button" data-ssz="${esc(z)}">${esc(z)}</button>`).join('');
+    const lf = p.left || {};
+    $('[data-ss-sizes]', ss).innerHTML = sizes.map(z => { const n = lf[z]; const so = n !== undefined && +n <= 0; return `<button type="button" data-ssz="${esc(z)}"${so ? ' disabled class="so"' : ''}>${esc(z)}${n !== undefined ? `<small>${so ? 'Sold out' : +n + ' left'}</small>` : ''}</button>`; }).join('');
     open('sizesheet');
   }
   if (ss) {
@@ -316,10 +317,14 @@
     $$('[data-size]', pdp).forEach(b => b.addEventListener('click', () => {
       size = b.dataset.size;
       $$('[data-size]', pdp).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
-      const l = $('[data-size-label]', pdp); if (l) l.textContent = size;
+      const lf = +b.dataset.left || 0; maxQ = Math.max(1, Math.min(20, lf || 20));
+      const l = $('[data-size-label]', pdp); if (l) l.textContent = '· ' + size + (b.dataset.left ? ' (' + lf + ' left)' : '');
+      if (+qIn.value > maxQ) qIn.value = maxQ;
+      const nd = $('[data-need]', pdp); if (nd) nd.hidden = true;
     }));
+    let maxQ = 20;
     const qIn = $('[data-qty]', pdp);
-    $$('[data-q]', pdp).forEach(b => b.addEventListener('click', () => { qIn.value = Math.max(1, Math.min(20, (+qIn.value || 1) + +b.dataset.q)); }));
+    $$('[data-q]', pdp).forEach(b => b.addEventListener('click', () => { const n = (+qIn.value || 1) + +b.dataset.q; if (n > maxQ) toast('Only ' + maxQ + ' left in this size'); qIn.value = Math.max(1, Math.min(maxQ, n)); }));
     const need = () => {
       if (szBox && !size) {
         szBox.classList.remove('shake'); void szBox.offsetWidth; szBox.classList.add('shake');
